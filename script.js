@@ -1259,12 +1259,54 @@
     }
   }
 
+  // =====================================================================
+  // 12. Hero DitherVeil Cat Head (React Bits WebGL2 Port)
+  // =====================================================================
+  function initHeroDitherCat() {
+    if (!window.DitherVeil) return;
+    const host = document.getElementById('heroDitherCat');
+    if (!host) return;
+
+    const veil = window.DitherVeil.mount(host, {
+      src: 'assets/images/guardian-cat-head.jpg',
+      fit: 'contain',
+      pattern: 'floyd',
+      pixelSize: 2,
+      levels: 2,
+      palette: 'duotone',
+      inkColor: '#060B09',
+      paperColor: '#34D399',
+      contrast: 1.22,
+      brightness: 0.04,
+      revealRadius: 175,
+      softness: 0.6,
+      linger: 1,
+      rimColor: '#10B981',
+      rim: 0.14,
+      reverse: false,
+      wander: false,
+      clickBurst: true,
+    });
+
+    const tag = document.querySelector('.guardian-sanctuary .tag-tl');
+    document.querySelectorAll('[data-dither-pattern]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pattern = btn.dataset.ditherPattern;
+        document.querySelectorAll('[data-dither-pattern]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (tag) tag.textContent = `DITHER_VEIL // ${pattern.toUpperCase()}`;
+        veil?.update({ pattern });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     initBootLoader();
     initTechTextWordmarks();
+    initHeroDitherCat();
     renderProjects();
     initWorkbench();
     initSkillsConstellation();

@@ -204,6 +204,7 @@ class GuardianCatController {
     this.initScene();
     this.buildGuardianCat();
     this.bindEvents();
+    this.syncHeroVisibility();
     this.computeTargetPose(true);
     this.startLoop();
 
@@ -691,11 +692,18 @@ class GuardianCatController {
     });
   }
 
+  syncHeroVisibility() {
+    if (!this.container) return;
+    const hideInHero = this.currentSection === 'home';
+    this.container.classList.toggle('is-hidden-in-hero', hideInHero);
+  }
+
   setSection(sectionId) {
     if (!SECTION_MOODS[sectionId] || this.currentSection === sectionId) return;
     this.currentSection = sectionId;
     const mood = SECTION_MOODS[sectionId];
     this.look.targetTilt = mood.headTilt;
+    this.syncHeroVisibility();
 
     if (performance.now() > this.customWhisperUntil && this.whisperEl) {
       this.whisperEl.textContent = mood.whisper;

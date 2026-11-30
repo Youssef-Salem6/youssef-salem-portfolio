@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="components/TechText.css" />
+  <link rel="stylesheet" href="components/DitherVeil.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -51,8 +52,8 @@
     <span class="cursor-label mono" id="cursorLabel"></span>
   </div>
 
-  <!-- Persistent 3D Guardian Black Cat Companion -->
-  <div class="guardian-companion" id="guardianCompanion" aria-label="Interactive 3D Guardian Cat Companion">
+  <!-- Persistent 3D Guardian Black Cat Companion (Hidden in Hero, emerges on scroll) -->
+  <div class="guardian-companion is-hidden-in-hero" id="guardianCompanion" aria-label="Interactive 3D Guardian Cat Companion">
     <canvas id="guardianCanvas" width="320" height="340"></canvas>
     <button type="button" class="guardian-hitbox" id="guardianHitbox" data-cursor="PET" aria-label="Pet the Guardian Cat"></button>
     <div class="guardian-whisper mono" id="guardianWhisper">Guardian online • Move cursor</div>
@@ -151,14 +152,17 @@
           </div>
         </div>
 
-        <!-- Hero Right Stage: 3D Guardian Cat Sanctuary + Interactive Code Console -->
+        <!-- Hero Right Stage: DitherVeil Guardian Cat Head + Interactive Code Console -->
         <div class="hero-stage kinetic-fade" style="--delay: 0.3s">
           <div class="guardian-sanctuary" id="heroCatAnchor">
-            <div class="sanctuary-ring ring-outer" aria-hidden="true"></div>
-            <div class="sanctuary-ring ring-inner" aria-hidden="true"></div>
-            <span class="sanctuary-tag mono tag-tl">EYE_TRACK // ACTIVE</span>
-            <span class="sanctuary-tag mono tag-tr">3D WEBGL // 60FPS</span>
-            <span class="sanctuary-tag mono tag-bl">CLICK CAT TO INTERACT</span>
+            <div id="heroDitherCat" class="hero-dither-cat" data-cursor="REVEAL"></div>
+            <span class="sanctuary-tag mono tag-tl">DITHER_VEIL // FLOYD</span>
+            <div class="dither-pattern-bar" aria-label="Dither Pattern Selector">
+              <button type="button" class="dp-btn active" data-dither-pattern="floyd">Floyd</button>
+              <button type="button" class="dp-btn" data-dither-pattern="bayer">Bayer</button>
+              <button type="button" class="dp-btn" data-dither-pattern="lines">Lines</button>
+            </div>
+            <span class="sanctuary-tag mono tag-bl">HOVER TO REVEAL • CLICK FOR PULSE</span>
           </div>
 
           <div class="workbench-shell workbench-compact">
@@ -734,6 +738,7 @@
 
   <script src="data/projects.js"></script>
   <script src="components/TechText.js"></script>
+  <script src="components/DitherVeil.js"></script>
   <script type="module" src="guardian-cat.js"></script>
   <script src="script.js"></script>
 </body>
