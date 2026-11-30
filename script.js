@@ -728,10 +728,10 @@
         </div>
       `;
 
-      // Perch the 3D Guardian Cat onto the hovered project card!
+      // Perch Chibi Wattson onto the hovered project card!
       card.addEventListener('mouseenter', () => {
         window.GuardianCat?.perchOnProject(card);
-        window.GuardianCat?.react('project', `Perched on ${project.name}`);
+        window.GuardianCat?.react('project', `Fence deployed on ${project.name} ⚡`);
       });
 
       card.addEventListener('mouseleave', () => {
@@ -1268,7 +1268,7 @@
     if (!host) return;
 
     const veil = window.DitherVeil.mount(host, {
-      src: 'assets/images/guardian-cat-head.jpg',
+      src: 'assets/images/wattson-hero-chibi.jpg',
       fit: 'contain',
       pattern: 'floyd',
       pixelSize: 2,
@@ -1276,9 +1276,9 @@
       palette: 'duotone',
       inkColor: '#060B09',
       paperColor: '#34D399',
-      contrast: 1.22,
-      brightness: 0.04,
-      revealRadius: 175,
+      contrast: 1.16,
+      brightness: 0.02,
+      revealRadius: 185,
       softness: 0.6,
       linger: 1,
       rimColor: '#10B981',

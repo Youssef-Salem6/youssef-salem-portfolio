@@ -94,25 +94,23 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: 18px;
 }
 
-.boot-eyes {
-  display: flex;
-  gap: 28px;
+.boot-bolt {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  box-shadow: 0 0 32px rgba(16, 185, 129, 0.55);
+  animation: bootBoltPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.boot-eye {
-  width: 34px;
-  height: 16px;
-  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 50%, #020617 24%, #10B981 58%, #059669 100%);
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.9);
-  transform: scaleY(0.08);
-  animation: bootEyeWake 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes bootEyeWake {
-  0% { transform: scaleY(0.08); opacity: 0.4; }
-  65% { transform: scaleY(1.1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 1; }
+@keyframes bootBoltPulse {
+  0% { transform: scale(0.5); opacity: 0.2; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 .boot-label {
