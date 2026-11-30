@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/TechText.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -103,6 +104,10 @@
           <div class="availability-pill kinetic-fade" style="--delay: 0.05s">
             <span class="status-dot"></span>
             <span class="mono">Associate Flutter Developer @ Elsewedy Industries</span>
+          </div>
+
+          <div class="hero-tech-wordmark kinetic-fade" style="--delay: 0.1s">
+            <div id="heroTechText" class="hero-tech-canvas-wrap"></div>
           </div>
 
           <h1 class="hero-title">
@@ -578,6 +583,25 @@
     </section>
 
     <!-- ===================================================
+         INTERACTIVE TECHTEXT WORDMARK SHOWCASE
+    ==================================================== -->
+    <section class="techtext-band" aria-label="Interactive Typography Playground">
+      <div class="container">
+        <div class="techtext-card reveal">
+          <div class="techtext-bar">
+            <span class="mono techtext-badge">INTERACTIVE TYPE // DRAG OR CLICK LETTERS</span>
+            <div class="techtext-controls">
+              <button type="button" class="tt-ctrl active" data-tt-reveal="letter">Letter</button>
+              <button type="button" class="tt-ctrl" data-tt-reveal="area">Area</button>
+              <button type="button" class="tt-ctrl active" data-tt-guides="toggle">Guides: On</button>
+            </div>
+          </div>
+          <div id="showcaseTechText" class="techtext-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
          7. CONTACT SECTION
     ==================================================== -->
     <section class="section" id="contact">
@@ -709,6 +733,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/projects.js"></script>
+  <script src="components/TechText.js"></script>
   <script type="module" src="guardian-cat.js"></script>
   <script src="script.js"></script>
 </body>

@@ -1173,11 +1173,98 @@
     });
   }
 
+  // =====================================================================
+  // 11. Interactive TechText Instances (React Bits Port)
+  // =====================================================================
+  function initTechTextWordmarks() {
+    if (!window.TechText) return;
+
+    const heroHost = document.getElementById('heroTechText');
+    if (heroHost) {
+      window.TechText.mount(heroHost, {
+        text: 'YOUSSEF SALEM',
+        fontFamily: 'Space Grotesk',
+        fontWeight: 700,
+        fontSize: 82,
+        letterSpacing: -0.04,
+        align: 'left',
+        color: '#F8FAFC',
+        accentColor: '#34D399',
+        reveal: 'letter',
+        dashLength: 4,
+        dashGap: 2,
+        strokeWidth: 1.5,
+        specks: 15,
+        selection: true,
+        labels: true,
+        draggable: true,
+        bounce: 0.45,
+        clickKick: true,
+        intro: 'metrics',
+        introDuration: 1.8,
+        guides: false,
+        sweep: true,
+        speed: 0.9,
+      });
+    }
+
+    const showcaseHost = document.getElementById('showcaseTechText');
+    if (showcaseHost) {
+      let currentReveal = 'letter';
+      let currentGuides = true;
+
+      const instance = window.TechText.mount(showcaseHost, {
+        text: 'FLUTTER ARCHITECT',
+        fontFamily: 'Space Grotesk',
+        fontWeight: 600,
+        fontSize: 150,
+        letterSpacing: -0.05,
+        align: 'center',
+        color: '#F8FAFC',
+        accentColor: '#10B981',
+        reveal: currentReveal,
+        reach: 200,
+        softness: 0.7,
+        dashLength: 4,
+        dashGap: 2,
+        strokeWidth: 1.5,
+        specks: 15,
+        selection: true,
+        labels: true,
+        draggable: true,
+        bounce: 0.4,
+        clickKick: true,
+        intro: 'assemble',
+        introDuration: 2,
+        guides: currentGuides,
+        sweep: true,
+        speed: 1,
+      });
+
+      document.querySelectorAll('[data-tt-reveal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentReveal = btn.dataset.ttReveal;
+          document.querySelectorAll('[data-tt-reveal]').forEach((b) => b.classList.toggle('active', b === btn));
+          instance?.update({ reveal: currentReveal });
+        });
+      });
+
+      const guidesBtn = document.querySelector('[data-tt-guides]');
+      guidesBtn?.addEventListener('click', () => {
+        currentGuides = !currentGuides;
+        guidesBtn.classList.toggle('active', currentGuides);
+        guidesBtn.textContent = `Guides: ${currentGuides ? 'On' : 'Off'}`;
+        instance?.update({ guides: currentGuides });
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     initBootLoader();
+    initTechTextWordmarks();
     renderProjects();
     initWorkbench();
     initSkillsConstellation();
