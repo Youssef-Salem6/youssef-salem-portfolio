@@ -728,10 +728,10 @@
         </div>
       `;
 
-      // Perch Chibi Wattson onto the hovered project card!
+      // Perch Mini-Youssef onto the hovered project card!
       card.addEventListener('mouseenter', () => {
         window.GuardianCat?.perchOnProject(card);
-        window.GuardianCat?.react('project', `Fence deployed on ${project.name} ⚡`);
+        window.GuardianCat?.react('project', `Inspecting ${project.name}`);
       });
 
       card.addEventListener('mouseleave', () => {
@@ -1268,7 +1268,7 @@
     if (!host) return;
 
     const veil = window.DitherVeil.mount(host, {
-      src: 'assets/images/wattson-hero-chibi.jpg',
+      src: 'assets/images/youssef-hero-avatar.jpg',
       fit: 'contain',
       pattern: 'floyd',
       pixelSize: 2,
@@ -1276,7 +1276,7 @@
       palette: 'duotone',
       inkColor: '#060B09',
       paperColor: '#34D399',
-      contrast: 1.16,
+      contrast: 1.15,
       brightness: 0.02,
       revealRadius: 185,
       softness: 0.6,
