@@ -728,10 +728,10 @@
         </div>
       `;
 
-      // Perch Mini-Youssef onto the hovered project card!
+      // Perch the 3D Guardian Cat onto the hovered project card!
       card.addEventListener('mouseenter', () => {
         window.GuardianCat?.perchOnProject(card);
-        window.GuardianCat?.react('project', `Inspecting ${project.name}`);
+        window.GuardianCat?.react('project', `Perched on ${project.name}`);
       });
 
       card.addEventListener('mouseleave', () => {

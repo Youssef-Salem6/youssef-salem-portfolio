@@ -1,77 +1,93 @@
 /**
- * Interactive 3D Chibi Mini-Youssef — Three.js WebGL Companion Engine
- * Personal avatar companion for Youssef Salem's Portfolio.
+ * Interactive 3D Guardian Black Cat — Three.js WebGL Character Engine
+ * Signature companion for Youssef Salem's Agentfolio Experience.
  *
- * Character design:
- * - Long smooth golden-brown hair framing face & shoulders
- * - Thick, well-groomed beard & mustache
- * - Signature relaxed sleepy half-lidded eyes with smooth cursor tracking & natural blinking
- * - All-black casual outfit: matte-black long-sleeve crewneck sweatshirt, black pants, black sneakers
- * - Hidden while in the Hero (where DitherVeil Youssef takes center stage) and emerges smoothly on scroll!
+ * Features:
+ * - Procedurally sculpted futuristic obsidian-black 3D feline with cyan/violet rim lighting
+ * - Real-time dual eye tracking & 3D head yaw/pitch/roll with smooth spring damping
+ * - Natural randomized blinking + idle double-blinks + section-specific expressions
+ * - Articulated 7-segment tail with organic wave kinematics & playful hover reactions
+ * - Independent ear twitches & interactive click/pet purr-pulse
+ * - Scroll-synchronized choreography across Hero, About, Skills, Projects, Mindset, Experience & Contact
+ * - Mobile touch tracking & non-blocking corner dock + reduced-motion support
  */
 
 import * as THREE from './vendor/three.module.min.js';
 
 const SECTION_MOODS = {
   home: {
-    whisper: 'Youssef.init() // chill mode',
-    eyeGlow: 0.45,
-    upperLid: 0.34, // signature relaxed sleepy eyes
-    lowerLid: 0.08,
+    whisper: 'Guardian online • Move cursor',
+    eyeGlow: 2.35,
+    pupilScaleX: 0.95,
+    upperLid: 0.0,
+    lowerLid: 0.0,
+    tailSpeed: 1.8,
     headTilt: 0.04,
     rimColor: 0x10b981,
   },
   about: {
-    whisper: 'Reading my story...',
-    eyeGlow: 0.4,
-    upperLid: 0.36,
-    lowerLid: 0.1,
-    headTilt: 0.12,
+    whisper: 'Reading architect profile...',
+    eyeGlow: 2.1,
+    pupilScaleX: 1.05,
+    upperLid: 0.06,
+    lowerLid: 0.05,
+    tailSpeed: 1.4,
+    headTilt: 0.14,
     rimColor: 0x34d399,
   },
   skills: {
-    whisper: 'Flutter & Cubit locked in ⚡',
-    eyeGlow: 0.65,
-    upperLid: 0.24,
-    lowerLid: 0.08,
-    headTilt: -0.07,
+    whisper: 'Watching tech constellation',
+    eyeGlow: 2.65,
+    pupilScaleX: 1.15,
+    upperLid: 0.0,
+    lowerLid: 0.0,
+    tailSpeed: 2.9,
+    headTilt: -0.08,
     rimColor: 0x2dd4bf,
   },
   projects: {
-    whisper: 'Checking out my apps',
-    eyeGlow: 0.5,
-    upperLid: 0.3,
-    lowerLid: 0.1,
+    whisper: 'Perched on your projects',
+    eyeGlow: 2.4,
+    pupilScaleX: 0.9,
+    upperLid: 0.05,
+    lowerLid: 0.08,
+    tailSpeed: 1.9,
     headTilt: 0.06,
     rimColor: 0x10b981,
   },
   mindset: {
-    whisper: 'Clean architecture > chaos',
-    eyeGlow: 0.55,
-    upperLid: 0.38,
-    lowerLid: 0.08,
+    whisper: 'Analyzing system blueprint',
+    eyeGlow: 2.6,
+    pupilScaleX: 0.72,
+    upperLid: 0.16,
+    lowerLid: 0.04,
+    tailSpeed: 1.5,
     headTilt: -0.05,
     rimColor: 0x22c55e,
   },
   experience: {
-    whisper: 'Tracing the dev timeline',
-    eyeGlow: 0.45,
-    upperLid: 0.34,
-    lowerLid: 0.08,
+    whisper: 'Following engineering timeline',
+    eyeGlow: 2.15,
+    pupilScaleX: 0.95,
+    upperLid: 0.04,
+    lowerLid: 0.04,
+    tailSpeed: 1.6,
     headTilt: 0.08,
     rimColor: 0x10b981,
   },
   contact: {
-    whisper: "Let's build your next app!",
-    eyeGlow: 0.55,
-    upperLid: 0.28,
+    whisper: 'Ready to build something great?',
+    eyeGlow: 2.5,
+    pupilScaleX: 1.12,
+    upperLid: 0.04,
     lowerLid: 0.24,
-    headTilt: 0.1,
+    tailSpeed: 2.4,
+    headTilt: 0.12,
     rimColor: 0x34d399,
   },
 };
 
-function createWarmIrisTexture() {
+function createIrisTexture() {
   const size = 256;
   const c = document.createElement('canvas');
   c.width = size;
@@ -80,21 +96,35 @@ function createWarmIrisTexture() {
   const cx = size / 2;
   const cy = size / 2;
 
-  // Warm dark hazel/brown eyes with subtle emerald screen-light glint
-  const grad = ctx.createRadialGradient(cx, cy, 16, cx, cy, size * 0.48);
-  grad.addColorStop(0.0, '#784E32');
-  grad.addColorStop(0.45, '#4A2E1B');
-  grad.addColorStop(0.85, '#26170D');
-  grad.addColorStop(1.0, '#120A05');
+  // Radial glowing emerald / jade green gradient
+  const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, size * 0.49);
+  grad.addColorStop(0.0, '#ECFDF5');
+  grad.addColorStop(0.30, '#34D399');
+  grad.addColorStop(0.68, '#059669');
+  grad.addColorStop(0.92, '#064E3B');
+  grad.addColorStop(1.0, '#02120C');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle emerald screen reflection arc at bottom
+  // Subtle futuristic radial iris striations
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < 48; i++) {
+    ctx.rotate((Math.PI * 2) / 48);
+    ctx.beginPath();
+    ctx.moveTo(22, 0);
+    ctx.lineTo(size * 0.45, 0);
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(209, 250, 229, 0.36)' : 'rgba(52, 211, 153, 0.2)';
+    ctx.lineWidth = i % 3 === 0 ? 2 : 1;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Inner luminous ring
   ctx.beginPath();
-  ctx.arc(cx, cy + 28, size * 0.26, 0.18 * Math.PI, 0.82 * Math.PI);
-  ctx.strokeStyle = 'rgba(52, 211, 153, 0.48)';
-  ctx.lineWidth = 10;
-  ctx.lineCap = 'round';
+  ctx.arc(cx, cy, size * 0.34, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.48)';
+  ctx.lineWidth = 2.5;
   ctx.stroke();
 
   const tex = new THREE.CanvasTexture(c);
@@ -102,7 +132,7 @@ function createWarmIrisTexture() {
   return tex;
 }
 
-class MiniYoussefController {
+class GuardianCatController {
   constructor() {
     this.container = document.getElementById('guardianCompanion');
     this.canvas = document.getElementById('guardianCanvas');
@@ -114,12 +144,14 @@ class MiniYoussefController {
     this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.isMobile = window.innerWidth <= 900;
 
+    // Pointer tracking state (screen pixels)
     this.pointer = {
       x: window.innerWidth * 0.35,
       y: window.innerHeight * 0.45,
       lastMoveTime: performance.now(),
     };
 
+    // Smooth interpolated eye & head targets
     this.look = {
       tx: 0,
       ty: 0,
@@ -128,45 +160,55 @@ class MiniYoussefController {
       headX: 0,
       headY: 0,
       headTilt: 0.04,
+      targetTilt: 0.04,
     };
 
+    // Scroll choreography state
     this.pose = {
-      x: window.innerWidth - 340,
+      x: window.innerWidth - 360,
       y: 130,
-      scale: 0.64,
-      rotY: -0.25,
-      tx: window.innerWidth - 340,
+      scale: 1,
+      rotY: -0.22,
+      tx: window.innerWidth - 360,
       ty: 130,
-      tScale: 0.64,
-      tRotY: -0.25,
+      tScale: 1,
+      tRotY: -0.22,
     };
 
     this.currentSection = 'home';
     this.hoveredProjectEl = null;
     this.excitedUntil = 0;
-    this.hopPulse = 0;
+    this.petPulse = 0;
     this.customWhisperUntil = 0;
 
+    // Blink & Ear twitch timers
     this.blink = {
       value: 0,
-      state: 'open',
-      nextTime: performance.now() + 2800,
+      state: 'open', // open | closing | opening
+      nextTime: performance.now() + 2600,
       doubleBlinkPending: false,
     };
 
-    this.sparkOrbs = [];
+    this.earTwitch = {
+      left: 0,
+      right: 0,
+      nextTime: performance.now() + 3400,
+    };
+
+    this.tailSegments = [];
+    this.floatingOrbs = [];
 
     this.initRenderer();
     if (!this.renderer) return;
 
     this.initScene();
-    this.buildMiniYoussef();
+    this.buildGuardianCat();
     this.bindEvents();
     this.syncHeroVisibility();
     this.computeTargetPose(true);
     this.startLoop();
 
-    // Keep global API name so all existing portfolio hooks work seamlessly
+    // Expose reaction API for buttons, skills, projects & case studies
     window.GuardianCat = {
       react: (type, whisperText) => this.triggerReaction(type, whisperText),
       setSection: (sectionId) => this.setSection(sectionId),
@@ -192,7 +234,7 @@ class MiniYoussefController {
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.setSize(320, 340, false);
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 1.18;
+      this.renderer.toneMappingExposure = 1.2;
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     } catch {
       this.container.classList.add('fallback-mode');
@@ -204,392 +246,401 @@ class MiniYoussefController {
     this.scene = new THREE.Scene();
 
     this.camera = new THREE.PerspectiveCamera(34, 320 / 340, 0.1, 40);
-    this.camera.position.set(0, 0.42, 5.6);
-    this.camera.lookAt(0, 0.16, 0);
+    this.camera.position.set(0, 0.55, 5.4);
+    this.camera.lookAt(0, 0.25, 0);
 
-    // Warm studio ambient + key light so golden-brown hair, beard, and face look rich & natural
-    const ambient = new THREE.AmbientLight(0xecfdf5, 0.88);
+    // Subtle cool ambient fill
+    const ambient = new THREE.AmbientLight(0xa7f3d0, 0.52);
     this.scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.38);
-    keyLight.position.set(-2.4, 3.8, 4.4);
+    // Key light from front-upper-left
+    const keyLight = new THREE.DirectionalLight(0xd1fae5, 1.45);
+    keyLight.position.set(-2.6, 3.6, 4.2);
     this.scene.add(keyLight);
 
-    // Emerald Rim Lights outlining hair & all-black sweatshirt
-    this.rimEmerald = new THREE.PointLight(0x10b981, 7.6, 14);
-    this.rimEmerald.position.set(2.8, 2.2, -1.4);
-    this.scene.add(this.rimEmerald);
+    // Electric Emerald Rim Light (Signature Silhouette Edge)
+    this.rimCyan = new THREE.PointLight(0x10b981, 9.0, 14);
+    this.rimCyan.position.set(2.8, 2.2, -1.5);
+    this.scene.add(this.rimCyan);
 
-    this.rimTeal = new THREE.PointLight(0x34d399, 4.8, 12);
-    this.rimTeal.position.set(-2.8, 1.6, -1.6);
-    this.scene.add(this.rimTeal);
+    // Cyber Teal Rim Light (Left Contrast Edge)
+    this.rimViolet = new THREE.PointLight(0x2dd4bf, 5.6, 12);
+    this.rimViolet.position.set(-2.9, 1.4, -1.8);
+    this.scene.add(this.rimViolet);
 
-    const underGlow = new THREE.PointLight(0x10b981, 2.2, 7);
-    underGlow.position.set(0, -1.35, 1.2);
-    this.scene.add(underGlow);
+    // Holographic pedestal under-glow
+    this.underGlow = new THREE.PointLight(0x10b981, 2.6, 7);
+    this.underGlow.position.set(0, -1.35, 1.2);
+    this.scene.add(this.underGlow);
   }
 
-  buildMiniYoussef() {
-    this.root = new THREE.Group();
-    this.root.position.y = -0.32;
-    this.scene.add(this.root);
+  buildGuardianCat() {
+    this.catRoot = new THREE.Group();
+    this.catRoot.position.y = -0.35;
+    this.scene.add(this.catRoot);
 
-    // Materials tailored to Youssef's exact look
-    const skinMat = new THREE.MeshStandardMaterial({
-      color: 0xeec2a2,
-      roughness: 0.62,
-      metalness: 0.02,
-    });
-
-    // Deep dark espresso-brown hair matching Youssef's real photo
-    const hairMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1a1412,
-      roughness: 0.34,
-      metalness: 0.08,
+    // Sculpted Materials
+    this.furMat = new THREE.MeshPhysicalMaterial({
+      color: 0x08100e,
+      roughness: 0.4,
+      metalness: 0.14,
       clearcoat: 0.28,
-      sheen: 0.55,
-      sheenColor: new THREE.Color(0x34d399),
+      clearcoatRoughness: 0.46,
+      sheen: 0.68,
+      sheenRoughness: 0.42,
+      sheenColor: new THREE.Color(0x10b981),
     });
 
-    // Groomed dark espresso beard
-    const beardMat = new THREE.MeshStandardMaterial({
-      color: 0x1f1714,
-      roughness: 0.76,
-      metalness: 0.02,
+    const furDarkMat = new THREE.MeshPhysicalMaterial({
+      color: 0x040908,
+      roughness: 0.35,
+      metalness: 0.18,
+      clearcoat: 0.35,
     });
 
-    // Matte black crewneck sweatshirt + black pants + black sneakers
-    const blackSweatshirtMat = new THREE.MeshPhysicalMaterial({
-      color: 0x101317,
-      roughness: 0.72,
-      metalness: 0.06,
-      sheen: 0.55,
-      sheenRoughness: 0.5,
-      sheenColor: new THREE.Color(0x34d399),
+    const collarMat = new THREE.MeshStandardMaterial({
+      color: 0x0f2620,
+      metalness: 0.82,
+      roughness: 0.24,
     });
 
-    const blackPantsMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0e11,
-      roughness: 0.78,
-      metalness: 0.04,
-    });
-
-    const blackSneakerMat = new THREE.MeshPhysicalMaterial({
-      color: 0x14191e,
-      roughness: 0.42,
-      metalness: 0.16,
-      clearcoat: 0.25,
-    });
-
-    this.emeraldGlowMat = new THREE.MeshStandardMaterial({
+    this.cyanGlowMat = new THREE.MeshStandardMaterial({
       color: 0x6ee7b7,
       emissive: new THREE.Color(0x10b981),
-      emissiveIntensity: 2.2,
+      emissiveIntensity: 2.3,
       roughness: 0.15,
+      metalness: 0.1,
     });
 
-    this.tealGlowMat = new THREE.MeshStandardMaterial({
+    this.violetGlowMat = new THREE.MeshStandardMaterial({
       color: 0x5eead4,
-      emissive: new THREE.Color(0x2dd4bf),
-      emissiveIntensity: 1.8,
+      emissive: new THREE.Color(0x14b8a6),
+      emissiveIntensity: 1.75,
       roughness: 0.2,
     });
 
     // ---------------------------------------------------------
-    // Floating Emerald Holographic Pedestal Ring
+    // Holographic Floating Pedestal Ring
     // ---------------------------------------------------------
-    this.pedestalRing = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.02, 14, 64), this.emeraldGlowMat);
+    const ringGeo = new THREE.TorusGeometry(0.95, 0.018, 14, 64);
+    this.pedestalRing = new THREE.Mesh(ringGeo, this.cyanGlowMat);
     this.pedestalRing.rotation.x = Math.PI / 2;
-    this.pedestalRing.position.y = -1.04;
-    this.root.add(this.pedestalRing);
+    this.pedestalRing.position.y = -0.96;
+    this.catRoot.add(this.pedestalRing);
 
-    this.outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.01, 12, 64), this.tealGlowMat);
+    const outerRingGeo = new THREE.TorusGeometry(1.18, 0.009, 12, 64);
+    this.outerRing = new THREE.Mesh(outerRingGeo, this.violetGlowMat);
     this.outerRing.rotation.x = Math.PI / 2;
-    this.outerRing.position.y = -1.08;
-    this.root.add(this.outerRing);
+    this.outerRing.position.y = -0.99;
+    this.catRoot.add(this.outerRing);
 
     // ---------------------------------------------------------
-    // All-Black Casual Body: Black Sweatshirt, Black Pants, Black Sneakers
+    // Sleek Seated Body, Chest, Haunches & Front Paws
     // ---------------------------------------------------------
     this.bodyGroup = new THREE.Group();
-    this.root.add(this.bodyGroup);
+    this.catRoot.add(this.bodyGroup);
 
-    // Neck
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.2, 16), skinMat);
-    neck.position.set(0, 0.16, 0.02);
-    this.bodyGroup.add(neck);
-
-    // Clean matte-black long-sleeve crewneck sweatshirt torso
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 0.36, 14, 24), blackSweatshirtMat);
-    torso.scale.set(1.12, 1.0, 0.86);
-    torso.position.set(0, -0.22, 0);
+    // Core seated torso (gracefully tapered pear silhouette)
+    const torsoGeo = new THREE.SphereGeometry(0.62, 32, 28);
+    const torso = new THREE.Mesh(torsoGeo, this.furMat);
+    torso.scale.set(0.88, 1.18, 0.84);
+    torso.position.set(0, -0.22, -0.06);
     this.bodyGroup.add(torso);
 
-    // Ribbed crewneck collar ring
-    const crewCollar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 12, 32), blackSweatshirtMat);
-    crewCollar.rotation.x = Math.PI / 2 + 0.1;
-    crewCollar.position.set(0, 0.1, 0.03);
-    this.bodyGroup.add(crewCollar);
+    // Sleek upper chest contour
+    const chestGeo = new THREE.SphereGeometry(0.45, 28, 24);
+    const chest = new THREE.Mesh(chestGeo, this.furMat);
+    chest.scale.set(0.86, 0.98, 0.78);
+    chest.position.set(0, 0.18, 0.12);
+    this.bodyGroup.add(chest);
 
-    // Black long-sleeve arms + casual hands
-    this.armL = new THREE.Group();
-    this.armL.position.set(-0.44, -0.06, 0.02);
-    const sleeveL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.32, 10, 16), blackSweatshirtMat);
-    sleeveL.position.y = -0.2;
-    sleeveL.rotation.z = 0.18;
-    const handL = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), skinMat);
-    handL.position.set(-0.07, -0.4, 0.03);
-    this.armL.add(sleeveL, handL);
-    this.bodyGroup.add(this.armL);
-
-    this.armR = new THREE.Group();
-    this.armR.position.set(0.44, -0.06, 0.04);
-    const sleeveR = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.32, 10, 16), blackSweatshirtMat);
-    sleeveR.position.y = -0.18;
-    sleeveR.rotation.z = -0.28;
-    const handR = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), skinMat);
-    handR.position.set(0.1, -0.36, 0.06);
-    this.armR.add(sleeveR, handR);
-    this.bodyGroup.add(this.armR);
-
-    // Black pants legs + sleek all-black sneakers!
+    // Folded hind haunches (left & right)
     [-1, 1].forEach((side) => {
-      const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.24, 10, 16), blackPantsMat);
-      leg.position.set(side * 0.18, -0.66, 0.02);
+      const haunch = new THREE.Mesh(new THREE.SphereGeometry(0.37, 24, 20), this.furMat);
+      haunch.scale.set(0.76, 1.05, 1.02);
+      haunch.position.set(side * 0.42, -0.52, -0.14);
+      this.bodyGroup.add(haunch);
+    });
+
+    // Graceful front legs + paws resting cleanly
+    [-1, 1].forEach((side) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.78, 18), this.furMat);
+      leg.position.set(side * 0.22, -0.46, 0.34);
+      leg.rotation.x = 0.07;
       this.bodyGroup.add(leg);
 
-      // Black sneaker
-      const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.14, 10, 16), blackSneakerMat);
-      shoe.rotation.x = Math.PI / 2;
-      shoe.scale.set(1.0, 1.0, 0.78);
-      shoe.position.set(side * 0.18, -0.9, 0.11);
-      this.bodyGroup.add(shoe);
+      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 14), furDarkMat);
+      paw.scale.set(1.05, 0.62, 1.32);
+      paw.position.set(side * 0.22, -0.84, 0.43);
+      this.bodyGroup.add(paw);
     });
 
+    // Futuristic Cyber-Collar + Floating Cyan Crystal Tag
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.048, 16, 40), collarMat);
+    collar.rotation.x = Math.PI / 2 + 0.16;
+    collar.position.set(0, 0.42, 0.08);
+    this.bodyGroup.add(collar);
+
+    const collarAccent = new THREE.Mesh(new THREE.TorusGeometry(0.435, 0.012, 12, 40), this.cyanGlowMat);
+    collarAccent.rotation.x = Math.PI / 2 + 0.16;
+    collarAccent.position.set(0, 0.42, 0.08);
+    this.bodyGroup.add(collarAccent);
+
+    this.collarGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), this.cyanGlowMat);
+    this.collarGem.scale.set(0.85, 1.25, 0.6);
+    this.collarGem.position.set(0, 0.31, 0.54);
+    this.bodyGroup.add(this.collarGem);
+
     // ---------------------------------------------------------
-    // Head: Warm Face + Thick Beard + Long Smooth Golden-Brown Hair + Sleepy Eyes
+    // Articulated Head Group (Real 3D Yaw / Pitch / Tilt)
     // ---------------------------------------------------------
     this.headGroup = new THREE.Group();
-    this.headGroup.position.set(0, 0.7, 0.04);
-    this.root.add(this.headGroup);
+    this.headGroup.position.set(0, 0.88, 0.12);
+    this.catRoot.add(this.headGroup);
 
-    // Sculpted stylized chibi head
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.53, 36, 28), skinMat);
-    head.scale.set(0.96, 1.02, 0.92);
-    head.position.set(0, 0.02, 0.06);
-    this.headGroup.add(head);
+    // Cranium (sleek feline proportions: wider cheeks, tapered brow)
+    const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.56, 36, 28), this.furMat);
+    cranium.scale.set(1.08, 0.94, 0.96);
+    this.headGroup.add(cranium);
 
-    // Subtle ears peeking slightly behind long hair
+    // Cheekbone flares for authentic feline silhouette
     [-1, 1].forEach((side) => {
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), skinMat);
-      ear.scale.set(0.55, 1.0, 0.8);
-      ear.position.set(side * 0.49, -0.02, 0.04);
-      this.headGroup.add(ear);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), this.furMat);
+      cheek.scale.set(1.15, 0.78, 0.85);
+      cheek.position.set(side * 0.37, -0.1, 0.18);
+      this.headGroup.add(cheek);
     });
 
-    // Thick, Full, Well-Groomed Beard & Mustache!
-    const beardGroup = new THREE.Group();
-    this.headGroup.add(beardGroup);
+    // Tapered muzzle & chin
+    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.22, 22, 18), this.furMat);
+    muzzle.scale.set(1.12, 0.76, 1.0);
+    muzzle.position.set(0, -0.15, 0.44);
+    this.headGroup.add(muzzle);
 
-    // Main sculpted lower jaw & chin full beard
-    const chinBeard = new THREE.Mesh(new THREE.SphereGeometry(0.49, 32, 24), beardMat);
-    chinBeard.scale.set(0.97, 0.68, 0.86);
-    chinBeard.position.set(0, -0.22, 0.14);
-    beardGroup.add(chinBeard);
-
-    // Cheek beard volume blending into sideburns
-    [-1, 1].forEach((side) => {
-      const cheekBeard = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), beardMat);
-      cheekBeard.scale.set(0.85, 1.05, 0.9);
-      cheekBeard.position.set(side * 0.34, -0.14, 0.25);
-      beardGroup.add(cheekBeard);
-    });
-
-    // Full groomed mustache
-    [-1, 1].forEach((side) => {
-      const stache = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.14, 10, 14), beardMat);
-      stache.rotation.z = Math.PI / 2 + side * 0.22;
-      stache.position.set(side * 0.09, -0.16, 0.54);
-      beardGroup.add(stache);
-    });
-
-    // Subtle chill confident smile peeking gently inside beard
-    const smile = new THREE.Mesh(
-      new THREE.TorusGeometry(0.085, 0.015, 10, 24, Math.PI * 0.72),
-      new THREE.MeshBasicMaterial({ color: 0xc2816e })
-    );
-    smile.rotation.z = Math.PI * 1.14;
-    smile.position.set(0, -0.21, 0.55);
-    this.headGroup.add(smile);
-
-    // Nose
-    const nose = new THREE.Mesh(
-      new THREE.SphereGeometry(0.042, 14, 12),
-      new THREE.MeshStandardMaterial({ color: 0xdfa985, roughness: 0.62 })
-    );
-    nose.scale.set(0.95, 1.15, 1.1);
-    nose.position.set(0, -0.05, 0.56);
+    // Sleek dark glossy feline nose
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.065, 3), furDarkMat);
+    nose.rotation.x = Math.PI;
+    nose.rotation.y = Math.PI;
+    nose.position.set(0, -0.1, 0.64);
     this.headGroup.add(nose);
 
-    // ---------------------------------------------------------
-    // Signature Half-Up Top Bun (Man Bun) + Flowing Dark Wavy Hair
-    // ---------------------------------------------------------
-    const hairGroup = new THREE.Group();
-    this.headGroup.add(hairGroup);
-
-    // Pulled-back crown hair sweeping up cleanly from forehead
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.57, 34, 26), hairMat);
-    crown.scale.set(1.03, 0.96, 1.02);
-    crown.position.set(0, 0.14, -0.07);
-    hairGroup.add(crown);
-
-    // Signature Top Bun Knot + Hair Tie!
-    const hairTie = new THREE.Mesh(
-      new THREE.TorusGeometry(0.14, 0.028, 10, 24),
-      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: new THREE.Color(0x059669), emissiveIntensity: 0.7 })
-    );
-    hairTie.rotation.x = Math.PI / 2;
-    hairTie.position.set(0, 0.67, -0.08);
-    hairGroup.add(hairTie);
-
-    const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.2, 22, 18), hairMat);
-    topBun.scale.set(1.08, 0.92, 1.05);
-    topBun.position.set(0, 0.8, -0.09);
-    hairGroup.add(topBun);
-
-    // Messy top bun tufts for silhouette personality
+    // Subtle futuristic whisker filaments
+    const whiskerMat = new THREE.MeshBasicMaterial({
+      color: 0x34d399,
+      transparent: true,
+      opacity: 0.4,
+    });
     [-1, 1].forEach((side) => {
-      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 8), hairMat);
-      tuft.position.set(side * 0.09, 0.9, -0.08);
-      tuft.rotation.z = side * -0.45;
-      hairGroup.add(tuft);
+      [-0.14, 0.0, 0.14].forEach((tilt, idx) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.001, 0.34, 6), whiskerMat);
+        w.rotation.z = side * (Math.PI / 2 - 0.12 + tilt);
+        w.rotation.y = side * -0.25;
+        w.position.set(side * 0.32, -0.15 + (idx - 1) * 0.032, 0.5);
+        this.headGroup.add(w);
+      });
     });
 
-    // Swept-back hairline volume
-    const sweptFront = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.42, 12, 18), hairMat);
-    sweptFront.rotation.z = Math.PI / 2;
-    sweptFront.position.set(0, 0.44, 0.26);
-    hairGroup.add(sweptFront);
-
-    // Flowing wavy dark hair at the back & flared sides (matches real photo!)
-    const backFlow = new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 0.46, 14, 24), hairMat);
-    backFlow.scale.set(1.24, 1.0, 0.62);
-    backFlow.position.set(0, -0.14, -0.26);
-    hairGroup.add(backFlow);
-
-    [-1, 1].forEach((side) => {
-      const sideWave = new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 16), hairMat);
-      sideWave.scale.set(0.92, 1.28, 0.95);
-      sideWave.position.set(side * 0.52, -0.08, -0.08);
-      sideWave.rotation.z = side * 0.24;
-      hairGroup.add(sideWave);
-
-      const lowerFlare = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), hairMat);
-      lowerFlare.scale.set(1.1, 0.85, 0.9);
-      lowerFlare.position.set(side * 0.54, -0.26, -0.12);
-      hairGroup.add(lowerFlare);
-    });
-
-    // Relaxed eyebrows
-    [-1, 1].forEach((side) => {
-      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.026, 0.15, 8, 12), beardMat);
-      brow.rotation.z = Math.PI / 2 + side * -0.08;
-      brow.position.set(side * 0.2, 0.19, 0.53);
-      this.headGroup.add(brow);
-    });
+    // Subtle glowing forehead cyber-chevron
+    const runeGeo = new THREE.OctahedronGeometry(0.045, 0);
+    const rune = new THREE.Mesh(runeGeo, this.cyanGlowMat);
+    rune.scale.set(0.65, 1.6, 0.25);
+    rune.position.set(0, 0.28, 0.49);
+    this.headGroup.add(rune);
 
     // ---------------------------------------------------------
-    // Signature Sleepy Half-Lidded Tracking Eyes
+    // Articulated Ears with Glowing Cyan Inner Runes
     // ---------------------------------------------------------
-    this.irisTexture = createWarmIrisTexture();
-    this.eyeL = this.createSleepyEye(-1, skinMat);
-    this.eyeR = this.createSleepyEye(1, skinMat);
+    this.earLGroup = this.createEar(-1);
+    this.earRGroup = this.createEar(1);
+    this.headGroup.add(this.earLGroup, this.earRGroup);
+
+    // ---------------------------------------------------------
+    // Expressive Real-Time Tracking Glowing Cyan Eyes + Eyelids
+    // ---------------------------------------------------------
+    this.irisTexture = createIrisTexture();
+    this.eyeL = this.createEye(-1);
+    this.eyeR = this.createEye(1);
     this.headGroup.add(this.eyeL.group, this.eyeR.group);
 
     // ---------------------------------------------------------
-    // Orbiting Subtle Emerald Code Sparks
+    // Articulated 7-Segment Tail (Hierarchical Kinematics)
     // ---------------------------------------------------------
-    const sparkGeo = new THREE.OctahedronGeometry(0.032, 0);
-    for (let i = 0; i < 5; i++) {
-      const mat = i % 2 === 0 ? this.emeraldGlowMat : this.tealGlowMat;
-      const orb = new THREE.Mesh(sparkGeo, mat);
+    this.buildTail();
+
+    // ---------------------------------------------------------
+    // Subtle Orbiting Cyber-Spark Motes
+    // ---------------------------------------------------------
+    const orbGeo = new THREE.OctahedronGeometry(0.032, 0);
+    for (let i = 0; i < 6; i++) {
+      const mat = i % 2 === 0 ? this.cyanGlowMat : this.violetGlowMat;
+      const orb = new THREE.Mesh(orbGeo, mat);
       orb.userData = {
-        angle: (i / 5) * Math.PI * 2,
-        radius: 1.06 + (i % 3) * 0.15,
-        speed: 0.48 + (i % 3) * 0.16,
-        yBase: -0.5 + i * 0.32,
+        angle: (i / 6) * Math.PI * 2,
+        radius: 1.08 + (i % 3) * 0.16,
+        speed: 0.45 + (i % 3) * 0.18,
+        yBase: -0.6 + i * 0.32,
       };
-      this.root.add(orb);
-      this.sparkOrbs.push(orb);
+      this.catRoot.add(orb);
+      this.floatingOrbs.push(orb);
     }
   }
 
-  createSleepyEye(side, skinMat) {
+  createEar(side) {
+    const earGroup = new THREE.Group();
+    earGroup.position.set(side * 0.36, 0.42, -0.02);
+    earGroup.rotation.z = side * -0.26;
+    earGroup.rotation.y = side * 0.22;
+
+    // Outer pointed feline ear
+    const outerGeo = new THREE.ConeGeometry(0.24, 0.56, 4);
+    const outer = new THREE.Mesh(outerGeo, this.furMat);
+    outer.scale.set(0.95, 1.0, 0.55);
+    outer.position.y = 0.24;
+    outer.rotation.y = Math.PI / 4;
+    earGroup.add(outer);
+
+    // Inner glowing emerald accent triangle
+    const innerGeo = new THREE.ConeGeometry(0.11, 0.34, 3);
+    const innerMat = new THREE.MeshStandardMaterial({
+      color: 0x34d399,
+      emissive: new THREE.Color(0x10b981),
+      emissiveIntensity: 1.6,
+      roughness: 0.3,
+    });
+    const inner = new THREE.Mesh(innerGeo, innerMat);
+    inner.scale.set(0.9, 1.0, 0.22);
+    inner.position.set(0, 0.2, 0.085);
+    earGroup.add(inner);
+
+    earGroup.userData = { baseRotZ: side * -0.26, side };
+    return earGroup;
+  }
+
+  createEye(side) {
     const group = new THREE.Group();
-    group.position.set(side * 0.19, 0.04, 0.53);
-    group.rotation.y = side * 0.16;
+    group.position.set(side * 0.23, 0.06, 0.46);
+    group.rotation.y = side * 0.22;
+    group.rotation.z = side * -0.08; // subtle feline almond tilt
 
-    // Sclera
-    const sclera = new THREE.Mesh(
-      new THREE.CircleGeometry(0.118, 26),
-      new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+    // Dark recessed eye socket rim
+    const socket = new THREE.Mesh(
+      new THREE.SphereGeometry(0.155, 22, 18),
+      new THREE.MeshBasicMaterial({ color: 0x020617 })
     );
-    sclera.scale.set(1.06, 0.9, 1);
-    group.add(sclera);
+    socket.scale.set(1.16, 0.88, 0.55);
+    group.add(socket);
 
-    // Tracking iris + pupil pivot
+    // Glowing Cyan Iris Ball (rotates smoothly to track cursor!)
     const eyeball = new THREE.Group();
-    eyeball.position.z = 0.008;
+    eyeball.position.z = 0.032;
     group.add(eyeball);
 
     const irisMat = new THREE.MeshStandardMaterial({
       map: this.irisTexture,
       emissive: new THREE.Color(0x10b981),
-      emissiveIntensity: 0.45,
-      roughness: 0.18,
+      emissiveMap: this.irisTexture,
+      emissiveIntensity: 2.3,
+      roughness: 0.08,
+      metalness: 0.05,
     });
 
-    const iris = new THREE.Mesh(new THREE.CircleGeometry(0.082, 24), irisMat);
-    eyeball.add(iris);
+    const irisDisc = new THREE.Mesh(new THREE.CircleGeometry(0.128, 32), irisMat);
+    irisDisc.scale.set(1.06, 0.86, 1);
+    irisDisc.position.z = 0.042;
+    eyeball.add(irisDisc);
 
-    const pupil = new THREE.Mesh(
-      new THREE.CircleGeometry(0.042, 20),
-      new THREE.MeshBasicMaterial({ color: 0x090604 })
+    // Vertical-slit feline pupil (moves cleanly across iris)
+    const pupilPivot = new THREE.Group();
+    pupilPivot.position.z = 0.048;
+    eyeball.add(pupilPivot);
+
+    const pupilMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.062, 24),
+      new THREE.MeshBasicMaterial({ color: 0x02040a })
     );
-    pupil.position.z = 0.004;
-    eyeball.add(pupil);
+    pupilMesh.scale.set(0.56, 1.38, 1);
+    pupilPivot.add(pupilMesh);
 
+    // Crisp specular cornea catchlight dots
     const catchlight = new THREE.Mesh(
-      new THREE.CircleGeometry(0.02, 12),
+      new THREE.CircleGeometry(0.022, 12),
       new THREE.MeshBasicMaterial({ color: 0xffffff })
     );
-    catchlight.position.set(0.028, 0.028, 0.008);
-    eyeball.add(catchlight);
+    catchlight.position.set(0.035, 0.034, 0.004);
+    pupilPivot.add(catchlight);
 
-    // Relaxed Heavy Upper Eyelid (gives the signature chill sleepy look!) + dark lash edge
-    const upperLidGroup = new THREE.Group();
-    upperLidGroup.position.set(0, 0.13, 0.018);
-    const upperLidMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.16), skinMat);
-    upperLidMesh.position.y = -0.08;
-    const lashLine = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.26, 0.018),
-      new THREE.MeshBasicMaterial({ color: 0x1e140c })
+    const catchlight2 = new THREE.Mesh(
+      new THREE.CircleGeometry(0.01, 10),
+      new THREE.MeshBasicMaterial({ color: 0xe0f2fe })
     );
-    lashLine.position.y = -0.155;
-    upperLidGroup.add(upperLidMesh, lashLine);
-    group.add(upperLidGroup);
+    catchlight2.position.set(-0.032, -0.026, 0.004);
+    pupilPivot.add(catchlight2);
 
-    // Subtle lower lid for smiling/blinking
-    const lowerLid = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.13), skinMat);
-    lowerLid.position.set(0, -0.14, 0.018);
-    lowerLid.scale.y = 0.1;
+    // Curved Upper & Lower Eyelids for Real Blinking & Expressions
+    const lidGeo = new THREE.SphereGeometry(0.168, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.52);
+    const upperLid = new THREE.Mesh(lidGeo, this.furMat);
+    upperLid.scale.set(1.2, 0.95, 0.62);
+    upperLid.rotation.x = -Math.PI * 0.48; // open resting angle
+    group.add(upperLid);
+
+    const lowerLid = new THREE.Mesh(lidGeo, this.furMat);
+    lowerLid.scale.set(1.2, 0.95, 0.62);
+    lowerLid.rotation.z = Math.PI;
+    lowerLid.rotation.x = Math.PI * 0.48; // open resting angle
     group.add(lowerLid);
 
-    return { group, eyeball, irisMat, upperLidGroup, lowerLid };
+    return {
+      group,
+      eyeball,
+      irisMat,
+      pupilPivot,
+      pupilMesh,
+      upperLid,
+      lowerLid,
+      side,
+    };
+  }
+
+  buildTail() {
+    const tailAnchor = new THREE.Group();
+    tailAnchor.position.set(0.18, -0.72, -0.45);
+    tailAnchor.rotation.y = 0.55;
+    this.bodyGroup.add(tailAnchor);
+
+    let parent = tailAnchor;
+    const count = 7;
+    const segLen = 0.24;
+
+    for (let i = 0; i < count; i++) {
+      const joint = new THREE.Group();
+      if (i > 0) joint.position.y = segLen;
+
+      const t = i / (count - 1);
+      const rBottom = 0.088 * (1 - t * 0.45);
+      const rTop = 0.088 * (1 - (t + 0.14) * 0.45);
+
+      const segMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(Math.max(0.032, rTop), Math.max(0.038, rBottom), segLen * 1.15, 14),
+        this.furMat
+      );
+      segMesh.position.y = segLen * 0.5;
+      joint.add(segMesh);
+
+      // Glowing cyan tail-tip accent ring on last segment
+      if (i === count - 1) {
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.044, 14, 12), this.cyanGlowMat);
+        tip.position.y = segLen;
+        joint.add(tip);
+      }
+
+      parent.add(joint);
+      this.tailSegments.push(joint);
+      parent = joint;
+    }
   }
 
   // =========================================================================
-  // Events, Section Choreography & Reactions
+  // Pointer, Scroll & Interactive Triggers
   // =========================================================================
   bindEvents() {
     const onPointer = (x, y) => {
@@ -598,15 +649,28 @@ class MiniYoussefController {
       this.pointer.lastMoveTime = performance.now();
     };
 
-    window.addEventListener('pointermove', (e) => onPointer(e.clientX, e.clientY), { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => onPointer(e.clientX, e.clientY),
+      { passive: true }
+    );
+
     window.addEventListener(
       'touchmove',
       (e) => {
-        if (e.touches && e.touches[0]) onPointer(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches && e.touches[0]) {
+          onPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
       },
       { passive: true }
     );
-    window.addEventListener('scroll', () => this.computeTargetPose(false), { passive: true });
+
+    window.addEventListener(
+      'scroll',
+      () => this.computeTargetPose(false),
+      { passive: true }
+    );
+
     window.addEventListener(
       'resize',
       () => {
@@ -616,20 +680,15 @@ class MiniYoussefController {
       { passive: true }
     );
 
-    const quips = [
-      'Stay chill, ship clean code.',
-      'Flutter 60fps, zero stress.',
-      'Coffee? Always.',
-    ];
-    let quipIdx = 0;
-
+    // Playful click / pet interaction directly on the cat!
     this.hitbox?.addEventListener('click', () => {
-      this.hopPulse = 1.0;
-      this.excitedUntil = performance.now() + 2200;
+      this.petPulse = 1.0;
+      this.excitedUntil = performance.now() + 2000;
+      this.earTwitch.left = 1;
+      this.earTwitch.right = 1;
       this.blink.doubleBlinkPending = true;
       this.startBlink();
-      this.showCustomWhisper(quips[quipIdx % quips.length], 2400);
-      quipIdx++;
+      this.showCustomWhisper('Purr_protocol.ack() • Emerald boost!', 2200);
     });
   }
 
@@ -643,6 +702,7 @@ class MiniYoussefController {
     if (!SECTION_MOODS[sectionId] || this.currentSection === sectionId) return;
     this.currentSection = sectionId;
     const mood = SECTION_MOODS[sectionId];
+    this.look.targetTilt = mood.headTilt;
     this.syncHeroVisibility();
 
     if (performance.now() > this.customWhisperUntil && this.whisperEl) {
@@ -659,69 +719,91 @@ class MiniYoussefController {
 
   triggerReaction(type, whisperText) {
     this.excitedUntil = performance.now() + 1400;
-    if (type === 'case-study' || type === 'hover-cta') {
-      this.hopPulse = 0.65;
+    if (type === 'hover-cta') {
+      this.earTwitch.left = 0.85;
+      this.earTwitch.right = 0.85;
+    } else if (type === 'skill') {
+      this.earTwitch.right = 1.0;
+    } else if (type === 'project') {
+      this.earTwitch.left = 0.9;
+    } else if (type === 'case-study') {
+      this.petPulse = 0.7;
       this.startBlink();
     }
     if (whisperText) this.showCustomWhisper(whisperText, 2100);
   }
 
+  /**
+   * Computes smooth screen coordinates for the persistent 3D companion
+   * anchored naturally to each section (zero scroll-jacking!).
+   */
   computeTargetPose(immediate = false) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
+    // Mobile: unobtrusive floating corner companion that never blocks content
     if (this.isMobile) {
       const size = 148;
       this.pose.tx = vw - size - 10;
       this.pose.ty = vh - size - 16;
       this.pose.tScale = 0.46;
-      this.pose.tRotY = -0.22;
+      this.pose.tRotY = -0.25;
       if (immediate) this.snapPose();
       return;
     }
 
-    const w = 320;
-    const h = 340;
-    let tx = vw - w * 0.64 - 14;
-    let ty = vh - h * 0.64 - 22;
-    let tScale = 0.64;
-    let tRotY = -0.26;
+    const catW = 320;
+    const catH = 340;
+    let tx = vw - catW - 28;
+    let ty = vh - catH - 22;
+    let tScale = 0.72;
+    let tRotY = -0.28;
 
     const section = this.currentSection;
 
     if (section === 'home') {
-      tx = vw - w - 28;
-      ty = 120;
-      tScale = 0.66;
-      tRotY = -0.22;
+      const heroAnchor = document.getElementById('heroCatAnchor');
+      if (heroAnchor) {
+        const rect = heroAnchor.getBoundingClientRect();
+        tx = rect.left + rect.width / 2 - catW / 2;
+        ty = rect.top + rect.height / 2 - catH / 2 - 8;
+        tScale = 1.02;
+        tRotY = -0.18;
+      } else {
+        tx = vw * 0.64;
+        ty = 115;
+        tScale = 1.0;
+        tRotY = -0.2;
+      }
     } else if (section === 'about') {
-      tx = vw - w * 0.62 - 8;
-      ty = Math.max(92, vh - h * 0.62 - 22);
-      tScale = 0.62;
+      tx = vw - catW * 0.64 - 10;
+      ty = Math.max(92, vh - catH * 0.64 - 22);
+      tScale = 0.64;
       tRotY = -0.28;
     } else if (section === 'skills') {
-      tx = vw - w * 0.66 - 14;
-      ty = 82;
-      tScale = 0.66;
-      tRotY = -0.3;
+      tx = vw - catW * 0.72 - 14;
+      ty = 84;
+      tScale = 0.68;
+      tRotY = -0.34;
     } else if (section === 'projects') {
       if (this.hoveredProjectEl) {
         const rect = this.hoveredProjectEl.getBoundingClientRect();
-        tx = Math.min(vw - w * 0.64 - 10, Math.max(12, rect.right - w * 0.66));
-        ty = Math.min(vh - h * 0.64 - 12, Math.max(76, rect.top - h * 0.32));
-        tScale = 0.62;
+        // Perch right on the top-right shoulder of the hovered project card!
+        tx = Math.min(vw - catW - 10, Math.max(12, rect.right - catW * 0.72));
+        ty = Math.min(vh - catH - 12, Math.max(76, rect.top - catH * 0.34));
+        tScale = 0.64;
         tRotY = -0.22;
       } else {
-        tx = vw - w * 0.66 - 16;
-        ty = Math.max(100, vh * 0.54);
-        tScale = 0.66;
-        tRotY = -0.28;
+        tx = vw - catW - 18;
+        ty = Math.max(104, vh * 0.54);
+        tScale = 0.68;
+        tRotY = -0.32;
       }
     } else if (section === 'mindset') {
-      tx = 16;
+      tx = 18;
       ty = Math.max(110, vh * 0.26);
-      tScale = 0.66;
-      tRotY = 0.28;
+      tScale = 0.7;
+      tRotY = 0.32;
     } else if (section === 'experience') {
       const expEl = document.getElementById('experience');
       let progress = 0.4;
@@ -729,19 +811,20 @@ class MiniYoussefController {
         const r = expEl.getBoundingClientRect();
         progress = THREE.MathUtils.clamp((-r.top + vh * 0.35) / Math.max(1, r.height), 0.1, 0.88);
       }
-      tx = vw - w * 0.66 - 18;
-      ty = 94 + progress * (vh - h * 0.66 - 116);
-      tScale = 0.66;
-      tRotY = -0.28;
+      tx = vw - catW - 24;
+      ty = 94 + progress * (vh - catH - 116);
+      tScale = 0.7;
+      tRotY = -0.32;
     } else if (section === 'contact') {
-      tx = vw - w * 0.74 - 26;
-      ty = Math.max(96, vh - h * 0.74 - 30);
-      tScale = 0.74;
-      tRotY = -0.24;
+      tx = vw - catW - 34;
+      ty = Math.max(96, vh - catH - 36);
+      tScale = 0.82;
+      tRotY = -0.26;
     }
 
-    this.pose.tx = THREE.MathUtils.clamp(tx, 6, Math.max(6, vw - w * tScale - 6));
-    this.pose.ty = THREE.MathUtils.clamp(ty, 68, Math.max(68, vh - h * tScale - 6));
+    // Clamp cleanly within viewport bounds
+    this.pose.tx = THREE.MathUtils.clamp(tx, 6, Math.max(6, vw - catW * tScale - 6));
+    this.pose.ty = THREE.MathUtils.clamp(ty, 68, Math.max(68, vh - catH * tScale - 6));
     this.pose.tScale = tScale;
     this.pose.tRotY = tRotY;
 
@@ -761,9 +844,14 @@ class MiniYoussefController {
   }
 
   startBlink() {
-    if (this.blink.state === 'open') this.blink.state = 'closing';
+    if (this.blink.state === 'open') {
+      this.blink.state = 'closing';
+    }
   }
 
+  // =========================================================================
+  // Real-Time 60fps Animation Loop
+  // =========================================================================
   startLoop() {
     let lastTime = performance.now();
 
@@ -777,17 +865,15 @@ class MiniYoussefController {
       const isExcited = now < this.excitedUntil;
       const isIdle = now - this.pointer.lastMoveTime > 4500;
 
-      const posEase = this.prefersReducedMotion ? 0.35 : 0.08;
+      // 1. Smoothly interpolate companion screen position (Zero-jank GPU transform)
+      const posEase = this.prefersReducedMotion ? 0.35 : 0.075;
       this.pose.x += (this.pose.tx - this.pose.x) * posEase;
       this.pose.y += (this.pose.ty - this.pose.y) * posEase;
       this.pose.scale += (this.pose.tScale - this.pose.scale) * posEase;
       this.pose.rotY += (this.pose.tRotY - this.pose.rotY) * posEase;
       this.applyDomTransform();
 
-      // Skip 3D draw while hidden in Hero
-      if (this.currentSection === 'home') return;
-
-      // Cursor tracking
+      // 2. Calculate cursor vector relative to the Cat's head in viewport coordinates
       const headScreenX = this.pose.x + 160 * this.pose.scale;
       const headScreenY = this.pose.y + 115 * this.pose.scale;
       const dx = (this.pointer.x - headScreenX) / Math.max(260, window.innerWidth * 0.42);
@@ -795,92 +881,130 @@ class MiniYoussefController {
       const distToHead = Math.hypot(this.pointer.x - headScreenX, this.pointer.y - headScreenY);
 
       if (isIdle && !this.prefersReducedMotion) {
-        this.look.tx = Math.sin(t * 0.6) * 0.28;
-        this.look.ty = Math.cos(t * 0.45) * 0.12;
+        // Gentle curious idle glance
+        this.look.tx = Math.sin(t * 0.65) * 0.35;
+        this.look.ty = Math.cos(t * 0.48) * 0.16;
       } else {
         this.look.tx = THREE.MathUtils.clamp(dx, -1, 1);
         this.look.ty = THREE.MathUtils.clamp(dy, -1, 1);
       }
 
+      // Smooth eye tracking (fast, fluid) + slightly delayed natural head tracking
       this.look.cx += (this.look.tx - this.look.cx) * 0.14;
       this.look.cy += (this.look.ty - this.look.cy) * 0.14;
       this.look.headX += (this.look.tx - this.look.headX) * 0.065;
       this.look.headY += (this.look.ty - this.look.headY) * 0.065;
 
-      const proximityTilt = distToHead < 250 ? (1 - distToHead / 250) * 0.15 * Math.sign(dx || 1) : 0;
+      // Curious head tilt when cursor approaches the cat!
+      const proximityTilt = distToHead < 260 ? (1 - distToHead / 260) * 0.22 * Math.sign(dx || 1) : 0;
       this.look.headTilt += (mood.headTilt + proximityTilt - this.look.headTilt) * 0.06;
 
-      this.headGroup.rotation.y = this.look.headX * 0.42;
-      this.headGroup.rotation.x = this.look.headY * 0.24 + Math.sin(t * 1.3) * 0.022;
+      // Apply 3D head orientation
+      this.headGroup.rotation.y = this.look.headX * 0.46;
+      this.headGroup.rotation.x = this.look.headY * 0.28 + Math.sin(t * 1.4) * 0.025;
       this.headGroup.rotation.z = -this.look.headTilt;
 
-      // Natural slow relaxed blinking + signature sleepy half-lidded eyes
+      // Apply dual eye pupil tracking & subtle eyeball rotation
+      [this.eyeL, this.eyeR].forEach((eye) => {
+        eye.pupilPivot.position.x = this.look.cx * 0.048;
+        eye.pupilPivot.position.y = -this.look.cy * 0.036;
+        eye.eyeball.rotation.y = this.look.cx * 0.14;
+        eye.eyeball.rotation.x = this.look.cy * 0.1;
+
+        const targetGlow = isExcited ? mood.eyeGlow + 0.65 : mood.eyeGlow;
+        eye.irisMat.emissiveIntensity += (targetGlow - eye.irisMat.emissiveIntensity) * 0.08;
+
+        const targetPupilX = isExcited ? mood.pupilScaleX * 1.15 : mood.pupilScaleX;
+        eye.pupilMesh.scale.x += (targetPupilX * 0.56 - eye.pupilMesh.scale.x) * 0.1;
+      });
+
+      // 3. Natural Randomized Blinking + Section Eyelid Expressions
       if (now >= this.blink.nextTime && this.blink.state === 'open') {
         this.blink.state = 'closing';
-        this.blink.doubleBlinkPending = isIdle && Math.random() < 0.3;
+        this.blink.doubleBlinkPending = isIdle && Math.random() < 0.35;
       }
+
       if (this.blink.state === 'closing') {
-        this.blink.value += dt * 9.5;
+        this.blink.value += dt * 11.5;
         if (this.blink.value >= 1) {
           this.blink.value = 1;
           this.blink.state = 'opening';
         }
       } else if (this.blink.state === 'opening') {
-        this.blink.value -= dt * 7.5;
+        this.blink.value -= dt * 8.5;
         if (this.blink.value <= 0) {
           this.blink.value = 0;
           this.blink.state = 'open';
           if (this.blink.doubleBlinkPending) {
             this.blink.doubleBlinkPending = false;
-            this.blink.nextTime = now + 200;
+            this.blink.nextTime = now + 180;
           } else {
-            this.blink.nextTime = now + (isIdle ? 2400 + Math.random() * 2400 : 3200 + Math.random() * 3200);
+            this.blink.nextTime = now + (isIdle ? 2100 + Math.random() * 2400 : 3200 + Math.random() * 3400);
           }
         }
       }
 
       const blinkAmt = this.blink.value;
+      const upperAngle = -Math.PI * 0.48 + (mood.upperLid + blinkAmt * 0.48) * Math.PI * 0.95;
+      const lowerAngle = Math.PI * 0.48 - (mood.lowerLid + blinkAmt * 0.38) * Math.PI * 0.88;
+
       [this.eyeL, this.eyeR].forEach((eye) => {
-        eye.eyeball.position.x = this.look.cx * 0.028;
-        eye.eyeball.position.y = -this.look.cy * 0.02;
-
-        // Sleepy resting upper lid + full smooth blink
-        const baseSleep = isExcited ? Math.max(0.18, mood.upperLid - 0.12) : mood.upperLid;
-        const uScale = Math.min(1.15, baseSleep + blinkAmt * (1.1 - baseSleep));
-        eye.upperLidGroup.scale.y = uScale;
-
-        const lScale = Math.min(0.95, mood.lowerLid + (isExcited ? 0.16 : 0) + blinkAmt * 0.6);
-        eye.lowerLid.scale.y = Math.max(0.05, lScale);
-        eye.lowerLid.position.y = -0.14 + lScale * 0.055;
+        eye.upperLid.rotation.x = Math.min(0.06, upperAngle);
+        eye.lowerLid.rotation.x = Math.max(-0.04, lowerAngle);
       });
 
-      // Calm breathing bob & subtle relaxed wave
-      if (this.hopPulse > 0) this.hopPulse = Math.max(0, this.hopPulse - dt * 2.2);
-      const bounce = Math.sin(this.hopPulse * Math.PI) * 0.16;
+      // 4. Independent Ear Twitches
+      if (now >= this.earTwitch.nextTime) {
+        if (Math.random() < 0.5) this.earTwitch.left = 1.0;
+        else this.earTwitch.right = 1.0;
+        this.earTwitch.nextTime = now + 3200 + Math.random() * 4200;
+      }
+      this.earTwitch.left = Math.max(0, this.earTwitch.left - dt * 4.5);
+      this.earTwitch.right = Math.max(0, this.earTwitch.right - dt * 4.5);
 
-      this.armR.rotation.z = 0.16 + Math.sin(t * (isExcited ? 5.2 : 1.7)) * (isExcited ? 0.34 : 0.09);
-      this.armL.rotation.z = -0.05 + Math.cos(t * 1.4) * 0.05;
+      const perk = isExcited ? 0.08 : 0;
+      this.earLGroup.rotation.z =
+        this.earLGroup.userData.baseRotZ - Math.sin(this.earTwitch.left * Math.PI) * 0.24 - perk;
+      this.earRGroup.rotation.z =
+        this.earRGroup.userData.baseRotZ + Math.sin(this.earTwitch.right * Math.PI) * 0.24 + perk;
 
+      // 5. Organic Multi-Segment Tail Kinematics
+      const tailSpeed = isExcited ? mood.tailSpeed * 1.65 : mood.tailSpeed;
+      this.tailSegments.forEach((seg, idx) => {
+        const phase = t * tailSpeed - idx * 0.48;
+        const amp = 0.08 + idx * 0.022;
+        seg.rotation.z = Math.sin(phase) * amp + (idx < 3 ? -0.1 : 0.06);
+        seg.rotation.x = Math.cos(phase * 0.7) * 0.05 + (idx === 0 ? 0.35 : -0.07);
+      });
+
+      // 6. Breathing Bob, Pet Bounce, Pedestal & Rim Light Moods
+      if (this.petPulse > 0) this.petPulse = Math.max(0, this.petPulse - dt * 2.4);
+      const bounce = Math.sin(this.petPulse * Math.PI) * 0.14;
+
+      this.catRoot.position.y = -0.35 + (this.prefersReducedMotion ? 0 : Math.sin(t * 2.0) * 0.045) + bounce;
+      this.catRoot.rotation.y = this.pose.rotY + Math.sin(t * 0.8) * 0.04;
+
+      this.collarGem.rotation.y = t * 1.4;
       this.pedestalRing.rotation.z = t * 0.45;
-      this.outerRing.rotation.z = -t * 0.3;
+      this.outerRing.rotation.z = -t * 0.32;
 
-      this.root.position.y = -0.32 + (this.prefersReducedMotion ? 0 : Math.sin(t * 1.9) * 0.048) + bounce;
-      this.root.rotation.y = this.pose.rotY + Math.sin(t * 0.75) * 0.035;
-
+      // Smoothly transition rim light color toward section mood
       const targetRim = new THREE.Color(mood.rimColor);
-      this.rimEmerald.color.lerp(targetRim, 0.04);
+      this.rimCyan.color.lerp(targetRim, 0.04);
 
-      this.sparkOrbs.forEach((orb) => {
+      // Orbit subtle cyber-spark motes
+      this.floatingOrbs.forEach((orb) => {
         const u = orb.userData;
         const a = u.angle + t * u.speed;
         orb.position.set(
           Math.cos(a) * u.radius,
-          u.yBase + Math.sin(t * 1.8 + u.angle) * 0.11,
+          u.yBase + Math.sin(t * 1.8 + u.angle) * 0.12,
           Math.sin(a) * u.radius * 0.65
         );
         orb.rotation.y = t * 2;
       });
 
+      // Restore default section whisper after temporary custom whisper expires
       if (this.customWhisperUntil && now > this.customWhisperUntil) {
         this.customWhisperUntil = 0;
         if (this.whisperEl) this.whisperEl.textContent = mood.whisper;
@@ -894,5 +1018,5 @@ class MiniYoussefController {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  new MiniYoussefController();
+  new GuardianCatController();
 });
