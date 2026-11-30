@@ -241,20 +241,20 @@ class MiniYoussefController {
       metalness: 0.02,
     });
 
-    // Long smooth golden-brown / warm yellowish-brown hair
+    // Deep dark espresso-brown hair matching Youssef's real photo
     const hairMat = new THREE.MeshPhysicalMaterial({
-      color: 0x9b6b37,
-      roughness: 0.36,
-      metalness: 0.06,
-      clearcoat: 0.2,
-      sheen: 0.45,
-      sheenColor: new THREE.Color(0xd9a760),
+      color: 0x1a1412,
+      roughness: 0.34,
+      metalness: 0.08,
+      clearcoat: 0.28,
+      sheen: 0.55,
+      sheenColor: new THREE.Color(0x34d399),
     });
 
-    // Thick full well-groomed beard (slightly deeper warm brown)
+    // Groomed dark espresso beard
     const beardMat = new THREE.MeshStandardMaterial({
-      color: 0x5c3c22,
-      roughness: 0.72,
+      color: 0x1f1714,
+      roughness: 0.76,
       metalness: 0.02,
     });
 
@@ -432,50 +432,63 @@ class MiniYoussefController {
     this.headGroup.add(nose);
 
     // ---------------------------------------------------------
-    // Long Smooth Golden-Brown Hair (Top Crown, Flowing Back, Silky Side Curtains)
+    // Signature Half-Up Top Bun (Man Bun) + Flowing Dark Wavy Hair
     // ---------------------------------------------------------
     const hairGroup = new THREE.Group();
     this.headGroup.add(hairGroup);
 
-    // Crown volume covering top & upper back of head
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.58, 34, 26), hairMat);
-    crown.scale.set(1.03, 0.98, 1.02);
-    crown.position.set(0, 0.13, -0.06);
+    // Pulled-back crown hair sweeping up cleanly from forehead
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.57, 34, 26), hairMat);
+    crown.scale.set(1.03, 0.96, 1.02);
+    crown.position.set(0, 0.14, -0.07);
     hairGroup.add(crown);
 
-    // Flowing long silky hair cascade down the back to shoulders
-    const backFlow = new THREE.Mesh(new THREE.CapsuleGeometry(0.46, 0.62, 14, 24), hairMat);
-    backFlow.scale.set(1.22, 1.0, 0.58);
-    backFlow.position.set(0, -0.28, -0.28);
-    hairGroup.add(backFlow);
+    // Signature Top Bun Knot + Hair Tie!
+    const hairTie = new THREE.Mesh(
+      new THREE.TorusGeometry(0.14, 0.028, 10, 24),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: new THREE.Color(0x059669), emissiveIntensity: 0.7 })
+    );
+    hairTie.rotation.x = Math.PI / 2;
+    hairTie.position.set(0, 0.67, -0.08);
+    hairGroup.add(hairTie);
 
-    // Long smooth curtain strands framing both sides of the face down past shoulders!
+    const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.2, 22, 18), hairMat);
+    topBun.scale.set(1.08, 0.92, 1.05);
+    topBun.position.set(0, 0.8, -0.09);
+    hairGroup.add(topBun);
+
+    // Messy top bun tufts for silhouette personality
     [-1, 1].forEach((side) => {
-      const sideLockOuter = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.72, 12, 18), hairMat);
-      sideLockOuter.scale.set(0.95, 1.0, 0.85);
-      sideLockOuter.position.set(side * 0.49, -0.14, 0.04);
-      sideLockOuter.rotation.z = side * 0.12;
-      hairGroup.add(sideLockOuter);
-
-      const sideLockFront = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.56, 12, 16), hairMat);
-      sideLockFront.scale.set(0.88, 1.0, 0.75);
-      sideLockFront.position.set(side * 0.44, -0.06, 0.24);
-      sideLockFront.rotation.z = side * 0.16;
-      hairGroup.add(sideLockFront);
+      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 8), hairMat);
+      tuft.position.set(side * 0.09, 0.9, -0.08);
+      tuft.rotation.z = side * -0.45;
+      hairGroup.add(tuft);
     });
 
-    // Smooth parted top bangs sweeping cleanly across forehead
-    const topLeft = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.34, 12, 16), hairMat);
-    topLeft.position.set(-0.22, 0.41, 0.36);
-    topLeft.rotation.z = 0.78;
-    topLeft.rotation.x = 0.25;
-    hairGroup.add(topLeft);
+    // Swept-back hairline volume
+    const sweptFront = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.42, 12, 18), hairMat);
+    sweptFront.rotation.z = Math.PI / 2;
+    sweptFront.position.set(0, 0.44, 0.26);
+    hairGroup.add(sweptFront);
 
-    const topRight = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.36, 12, 16), hairMat);
-    topRight.position.set(0.24, 0.4, 0.35);
-    topRight.rotation.z = -0.82;
-    topRight.rotation.x = 0.25;
-    hairGroup.add(topRight);
+    // Flowing wavy dark hair at the back & flared sides (matches real photo!)
+    const backFlow = new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 0.46, 14, 24), hairMat);
+    backFlow.scale.set(1.24, 1.0, 0.62);
+    backFlow.position.set(0, -0.14, -0.26);
+    hairGroup.add(backFlow);
+
+    [-1, 1].forEach((side) => {
+      const sideWave = new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 16), hairMat);
+      sideWave.scale.set(0.92, 1.28, 0.95);
+      sideWave.position.set(side * 0.52, -0.08, -0.08);
+      sideWave.rotation.z = side * 0.24;
+      hairGroup.add(sideWave);
+
+      const lowerFlare = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), hairMat);
+      lowerFlare.scale.set(1.1, 0.85, 0.9);
+      lowerFlare.position.set(side * 0.54, -0.26, -0.12);
+      hairGroup.add(lowerFlare);
+    });
 
     // Relaxed eyebrows
     [-1, 1].forEach((side) => {
