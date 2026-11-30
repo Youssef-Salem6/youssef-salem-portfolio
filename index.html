@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef Salem — Interactive Flutter Architect &amp; Guardian Portfolio</title>
+  <meta name="description" content="Interactive Agentfolio of Youssef Salem — Software Engineer specializing in Flutter mobile development, clean architecture, BLoC/Cubit, and real-time backend systems." />
+  <meta name="theme-color" content="#060B09" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Creative Cinematic Boot Loader -->
+  <div class="boot-loader" id="bootLoader" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-eyes">
+        <span class="boot-eye"></span>
+        <span class="boot-eye"></span>
+      </div>
+      <span class="mono boot-label">INITIALIZING GUARDIAN // YOUSSEF SALEM</span>
+      <div class="boot-bar"><span class="boot-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Continuous Top Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Interactive Ambient Background Layers -->
+  <canvas class="bg-particles" id="bgParticles" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="parallax-shapes" id="parallaxShapes" aria-hidden="true">
+    <div class="geo-shape geo-hex" data-depth="0.18"></div>
+    <div class="geo-shape geo-diamond" data-depth="0.28"></div>
+    <div class="geo-shape geo-ring" data-depth="0.12"></div>
+    <span class="float-code fc-1 mono" data-depth="0.22">BlocBuilder&lt;VisitCubit, State&gt;</span>
+    <span class="float-code fc-2 mono" data-depth="0.32">Firestore.snapshots().listen()</span>
+    <span class="float-code fc-3 mono" data-depth="0.16">await Sqflite.openDatabase()</span>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+  <div class="ambient-orb orb-violet" aria-hidden="true"></div>
+
+  <!-- Custom Animated Desktop Cursor -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label mono" id="cursorLabel"></span>
+  </div>
+
+  <!-- Persistent 3D Guardian Black Cat Companion -->
+  <div class="guardian-companion" id="guardianCompanion" aria-label="Interactive 3D Guardian Cat Companion">
+    <canvas id="guardianCanvas" width="320" height="340"></canvas>
+    <button type="button" class="guardian-hitbox" id="guardianHitbox" data-cursor="PET" aria-label="Pet the Guardian Cat"></button>
+    <div class="guardian-whisper mono" id="guardianWhisper">Guardian online • Move cursor</div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Youssef Salem Home">
+        <span class="brand-monogram">YS</span>
+        <span class="brand-meta">
+          <span class="brand-name">Youssef Salem</span>
+          <span class="brand-role">FLUTTER ARCHITECT</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/Youssef-Salem6" target="_blank" rel="noopener noreferrer" class="icon-btn" data-magnetic aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm" data-magnetic data-cat-react="hover-cta" data-cat-whisper="Let's start a conversation!">Contact Me</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================
+         1. HERO SECTION — CINEMATIC ENTRANCE + GUARDIAN STAGE
+    ==================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="availability-pill kinetic-fade" style="--delay: 0.05s">
+            <span class="status-dot"></span>
+            <span class="mono">Associate Flutter Developer @ Elsewedy Industries</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="kinetic-mask"><span class="kinetic-line" style="--delay: 0.14s">Building Digital</span></span>
+            <span class="kinetic-mask"><span class="kinetic-line" style="--delay: 0.24s">Experiences,</span></span>
+            <span class="kinetic-mask"><span class="kinetic-line" style="--delay: 0.34s"><span class="title-accent">One Line of Code</span> at</span></span>
+            <span class="kinetic-mask"><span class="kinetic-line" style="--delay: 0.44s">a Time.</span></span>
+          </h1>
+
+          <p class="hero-subtitle kinetic-fade" style="--delay: 0.52s">
+            I'm a Software Engineer specializing in Flutter development, building scalable mobile applications and connecting powerful backend systems to create meaningful digital experiences.
+          </p>
+
+          <div class="hero-actions kinetic-fade" style="--delay: 0.6s">
+            <a href="#projects" class="btn btn-primary" data-magnetic data-cursor="EXPLORE" data-cat-react="hover-cta" data-cat-whisper="Let's check out the apps!">
+              <span>View My Work</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-magnetic data-cursor="TALK" data-cat-react="hover-cta" data-cat-whisper="Ready when you are!">Contact Me</a>
+          </div>
+
+          <div class="hero-socials kinetic-fade" style="--delay: 0.68s">
+            <a href="https://github.com/Youssef-Salem6" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+              <span class="mono social-handle">@Youssef-Salem6</span>
+            </a>
+
+            <!-- Editable LinkedIn placeholder -->
+            <button type="button" class="social-link social-placeholder" data-placeholder-toast="LinkedIn URL is an editable placeholder — add your LinkedIn link in index.html">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+              <span class="mono social-handle">Add URL</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Stage: 3D Guardian Cat Sanctuary + Interactive Code Console -->
+        <div class="hero-stage kinetic-fade" style="--delay: 0.3s">
+          <div class="guardian-sanctuary" id="heroCatAnchor">
+            <div class="sanctuary-ring ring-outer" aria-hidden="true"></div>
+            <div class="sanctuary-ring ring-inner" aria-hidden="true"></div>
+            <span class="sanctuary-tag mono tag-tl">EYE_TRACK // ACTIVE</span>
+            <span class="sanctuary-tag mono tag-tr">3D WEBGL // 60FPS</span>
+            <span class="sanctuary-tag mono tag-bl">CLICK CAT TO INTERACT</span>
+          </div>
+
+          <div class="workbench-shell workbench-compact">
+            <div class="workbench-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="workbench-tabs" role="tablist" aria-label="Architecture Inspector Tabs">
+                <button type="button" class="wb-tab active" data-wb-tab="cubit" role="tab" aria-selected="true">request_cubit.dart</button>
+                <button type="button" class="wb-tab" data-wb-tab="repo" role="tab" aria-selected="false">prayer_repo.dart</button>
+                <button type="button" class="wb-tab" data-wb-tab="topology" role="tab" aria-selected="false">system.arch</button>
+              </div>
+              <span class="wb-env mono">FLUTTER 3.x</span>
+            </div>
+
+            <div class="wb-panel active" data-wb-panel="cubit">
+              <pre class="code-block"><code><span class="c-muted">// Sehetna Two-Sided Real-Time Stream</span>
+<span class="c-kw">class</span> <span class="c-type">VisitRequestCubit</span> <span class="c-kw">extends</span> <span class="c-type">Cubit</span>&lt;<span class="c-type">RequestState</span>&gt; {
+  <span class="c-kw">void</span> <span class="c-fn">watchLiveMatch</span>(<span class="c-type">String</span> id) =&gt;
+    _repo.<span class="c-fn">stream</span>(id).<span class="c-fn">listen</span>((r) =&gt; <span class="c-fn">emit</span>(<span class="c-type">Matched</span>(r)));
+}</code></pre>
+            </div>
+
+            <div class="wb-panel" data-wb-panel="repo">
+              <pre class="code-block"><code><span class="c-muted">// Hasanaty Offline-First Local DB (Sqflite)</span>
+<span class="c-type">Future</span>&lt;<span class="c-type">DailySummary</span>&gt; <span class="c-fn">loadProgress</span>(<span class="c-type">String</span> date) <span class="c-kw">async</span> {
+  <span class="c-kw">final</span> rows = <span class="c-kw">await</span> _db.<span class="c-fn">query</span>(<span class="c-str">'worship_logs'</span>, where: <span class="c-str">'date = ?'</span>);
+  <span class="c-kw">return</span> <span class="c-type">DailySummary</span>.<span class="c-fn">fromRows</span>(rows);
+}</code></pre>
+            </div>
+
+            <div class="wb-panel" data-wb-panel="topology">
+              <div class="mini-topo">
+                <span class="topo-pill">Flutter UI</span>
+                <span class="mono c-muted">→</span>
+                <span class="topo-pill pill-v">BLoC / Cubit</span>
+                <span class="mono c-muted">→</span>
+                <span class="topo-pill">Repository</span>
+                <span class="mono c-muted">→</span>
+                <span class="topo-pill pill-e">Firestore / Sqflite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Animated Scroll Indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-rail"><span class="scroll-dot"></span></span>
+        <span class="mono scroll-text">SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ===================================================
+         2. ABOUT ME — EDITORIAL LAYOUT
+    ==================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-editorial reveal">
+          <div class="about-left">
+            <span class="section-eyebrow">01 / ABOUT ME</span>
+            <h2 class="section-title">Engineering mobile products with clarity &amp; craft.</h2>
+
+            <dl class="architect-meta tilt-card">
+              <div>
+                <dt>Engineer</dt>
+                <dd>Youssef Salem</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Flutter Mobile Architecture</dd>
+              </div>
+              <div>
+                <dt>Current Role</dt>
+                <dd>Associate Flutter Developer @ Elsewedy Industries</dd>
+              </div>
+              <div>
+                <dt>Education</dt>
+                <dd>B.Sc. Computer Science &amp; AI — Helwan University (2025)</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>Egypt</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about-right">
+            <p class="editorial-lead">
+              I'm passionate about turning ideas into functional, reliable, and scalable applications. My experience covers Flutter mobile development, API integration, state management, and backend communication.
+            </p>
+            <p class="editorial-body">
+              I focus on writing maintainable code, solving real-world problems, and creating user experiences that combine functionality with thoughtful design.
+            </p>
+
+            <div class="editorial-pillars">
+              <div class="pillar-item tilt-card">
+                <span class="mono pillar-idx">A.01</span>
+                <h3>Maintainable Codebases</h3>
+                <p>Feature-driven structure, predictable BLoC/Cubit flows, and separation of UI from data concerns.</p>
+              </div>
+              <div class="pillar-item tilt-card">
+                <span class="mono pillar-idx">A.02</span>
+                <h3>Connected Systems</h3>
+                <p>Bridging Flutter clients with real-time Firestore streams, REST APIs, and offline-first local storage.</p>
+              </div>
+              <div class="pillar-item tilt-card">
+                <span class="mono pillar-idx">A.03</span>
+                <h3>Store-Ready Execution</h3>
+                <p>Taking applications from initial concept through debugging, polish, and Google Play &amp; App Store delivery.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         3. INTERACTIVE 3D SKILLS ENVIRONMENT
+    ==================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">02 / INTERACTIVE SKILLS LAB</span>
+            <h2 class="section-title">Living Engineering Constellation</h2>
+            <p class="section-desc">
+              Move your cursor across the interactive field — floating technology nodes react in real time while connected layers illuminate their architectural role.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Floating Tech Constellation with Animated Connecting Lines -->
+        <div class="constellation-shell reveal" id="skillsConstellation">
+          <canvas class="constellation-canvas" id="constellationCanvas" aria-hidden="true"></canvas>
+          <div class="constellation-nodes" id="constellationNodes"></div>
+          <div class="constellation-hud" id="constellationHud">
+            <span class="mono hud-tag" id="hudTag">INTERACTIVE NODE // HOVER OR TAP ANY TECH</span>
+            <strong id="hudTitle">Flutter Ecosystem &amp; Backend Architecture</strong>
+            <p id="hudDesc">Explore how mobile UI, state management, clean architecture, and backend APIs connect in production applications.</p>
+          </div>
+        </div>
+
+        <!-- 3D Tilt Organized Skill Cards -->
+        <div class="skills-bento">
+          <!-- Category 1: Mobile Development -->
+          <div class="skill-group-card tilt-card reveal">
+            <div class="skill-group-head">
+              <div class="skill-group-icon icon-cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                  <path d="M10 18h4"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono group-code">STACK // 01</span>
+                <h3>Mobile Development</h3>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip" data-skill-desc="Cross-platform Android & iOS apps built from a single expressive widget tree.">
+                <span class="chip-icon">◆</span><span>Flutter</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Strongly-typed async Dart with sound null safety and stream pipelines.">
+                <span class="chip-icon">◆</span><span>Dart</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Predictable unidirectional state flow for complex real-time mobile screens.">
+                <span class="chip-icon">◆</span><span>State Management</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Clean event/state orchestration across Hasanaty, Sehetna & Provider apps.">
+                <span class="chip-icon">◆</span><span>BLoC / Cubit</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Lightweight dependency injection and reactive state scoping.">
+                <span class="chip-icon">◆</span><span>Provider</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Adaptive layouts, RTL Arabic precision, dark themes, and dynamic font scaling.">
+                <span class="chip-icon">◆</span><span>Responsive UI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Architecture & Development -->
+          <div class="skill-group-card tilt-card reveal">
+            <div class="skill-group-head">
+              <div class="skill-group-icon icon-violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                  <path d="m2 17 10 5 10-5"/>
+                  <path d="m2 12 10 5 10-5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono group-code">STACK // 02</span>
+                <h3>Architecture &amp; Development</h3>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip" data-skill-desc="Feature-first domain separation for scalable, testable mobile apps.">
+                <span class="chip-icon">◈</span><span>Clean Architecture</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Clear separation between views, presentation logic, and underlying models.">
+                <span class="chip-icon">◈</span><span>MVVM</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Typed DTO serialization, error handling, auth headers, and reliable HTTP flows.">
+                <span class="chip-icon">◈</span><span>REST API Integration</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Abstracting remote APIs and local databases behind clean repository contracts.">
+                <span class="chip-icon">◈</span><span>Repository Pattern</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Offline-first SQLite / Sqflite persistence for instant local UX.">
+                <span class="chip-icon">◈</span><span>Local Storage</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Background states, stream disposal, notifications, and store release workflows.">
+                <span class="chip-icon">◈</span><span>Application Lifecycle</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Backend & Tools -->
+          <div class="skill-group-card tilt-card reveal">
+            <div class="skill-group-head">
+              <div class="skill-group-icon icon-cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="7" rx="2"/>
+                  <rect x="2" y="14" width="20" height="7" rx="2"/>
+                  <path d="M6 6.5h.01M6 17.5h.01"/>
+                </svg>
+              </div>
+              <div>
+                <span class="mono group-code">STACK // 03</span>
+                <h3>Backend &amp; Tools</h3>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip" data-skill-desc="Server-side scripting and backend web integration fundamentals.">
+                <span class="chip-icon">⬢</span><span>PHP</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Structured RESTful endpoints, auth, and database-driven backend workflows.">
+                <span class="chip-icon">⬢</span><span>Laravel</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Integrating enterprise mobile clients with ASP.NET Web API services.">
+                <span class="chip-icon">⬢</span><span>ASP.NET APIs</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Cloud Firestore real-time sync, Storage prescription uploads, and Auth.">
+                <span class="chip-icon">⬢</span><span>Firebase</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Clean branching, code reviews, release tagging, and collaborative workflows.">
+                <span class="chip-icon">⬢</span><span>Git &amp; GitHub</span>
+              </div>
+              <div class="skill-chip" data-skill-desc="Relational schema design, structured queries, and local SQLite persistence.">
+                <span class="chip-icon">⬢</span><span>SQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         4. IMMERSIVE PROJECTS SHOWCASE (DATA-DRIVEN)
+    ==================================================== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">03 / FEATURED PROJECTS</span>
+            <h2 class="section-title">Discovered Products &amp; Case Studies</h2>
+            <p class="section-desc">
+              Hover any project card — the Guardian Cat glides over to inspect with you. Click any card's Case Study for full architecture &amp; screenshots.
+            </p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-tab active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-tab" data-filter="mobile">Flutter Apps</button>
+            <button type="button" class="filter-tab" data-filter="ecosystem">Healthcare Ecosystem</button>
+            <button type="button" class="filter-tab" data-filter="web">Web</button>
+          </div>
+        </div>
+
+        <!-- Dynamically populated from data/projects.js -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. ENGINEERING MINDSET — "MORE THAN JUST WRITING CODE."
+    ==================================================== -->
+    <section class="section" id="mindset">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">04 / ENGINEERING MINDSET</span>
+            <h2 class="section-title">More Than Just Writing Code.</h2>
+            <p class="section-desc">
+              Shipping software that lasts requires systems thinking — from clean module boundaries to resilient real-time flows and human-centered interfaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="mindset-layout reveal">
+          <div class="mindset-list" role="tablist" aria-label="Engineering Principles">
+            <button type="button" class="mindset-item active" data-principle="clean-code" role="tab" aria-selected="true">
+              <span class="mono mindset-num">01</span>
+              <div class="mindset-text">
+                <h3>Clean and Maintainable Code</h3>
+                <p>Readable, self-documenting Dart modules designed so future features don't fight existing abstractions.</p>
+              </div>
+            </button>
+
+            <button type="button" class="mindset-item" data-principle="scalable-arch" role="tab" aria-selected="false">
+              <span class="mono mindset-num">02</span>
+              <div class="mindset-text">
+                <h3>Scalable Application Architecture</h3>
+                <p>Layered separation across UI, BLoC/Cubit state, repositories, and data sources for predictable growth.</p>
+              </div>
+            </button>
+
+            <button type="button" class="mindset-item" data-principle="reliable-api" role="tab" aria-selected="false">
+              <span class="mono mindset-num">03</span>
+              <div class="mindset-text">
+                <h3>Reliable API Integration</h3>
+                <p>Typed contracts, real-time Firestore streams, explicit loading/error states, and resilient backend communication.</p>
+              </div>
+            </button>
+
+            <button type="button" class="mindset-item" data-principle="perf-ux" role="tab" aria-selected="false">
+              <span class="mono mindset-num">04</span>
+              <div class="mindset-text">
+                <h3>Performance &amp; User Experience</h3>
+                <p>Offline-first responsiveness, smooth widget rebuild boundaries, RTL clarity, and accessible font scaling.</p>
+              </div>
+            </button>
+
+            <button type="button" class="mindset-item" data-principle="problem-solving" role="tab" aria-selected="false">
+              <span class="mono mindset-num">05</span>
+              <div class="mindset-text">
+                <h3>Real-World Problem Solving</h3>
+                <p>Translating real operational workflows — like live prescription quoting — into frictionless mobile journeys.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="mindset-blueprint tilt-card" id="mindsetBlueprint" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         6. EXPERIENCE TIMELINE
+    ==================================================== -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">05 / EXPERIENCE</span>
+            <h2 class="section-title">Practical Software Engineering Timeline</h2>
+            <p class="section-desc">
+              Hands-on production Flutter engineering, backend integration, debugging, and end-to-end mobile release delivery.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="timeline-entry">
+            <div class="timeline-marker marker-live"></div>
+            <div class="timeline-card tilt-card">
+              <div class="timeline-head">
+                <div>
+                  <span class="mono timeline-date">Jun 2026 – Present</span>
+                  <h3>Associate Flutter Developer</h3>
+                  <p class="timeline-org">Elsewedy Industries • Egypt</p>
+                </div>
+                <span class="timeline-pill pill-live">Current Role</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Building production-oriented cross-platform Flutter applications targeting both Android and iOS.</li>
+                <li>Implementing predictable state management with BLoC / Cubit and structured repository layers.</li>
+                <li>Working with backend systems, REST APIs, and third-party services to deliver reliable app features.</li>
+                <li>Debugging, troubleshooting, maintaining, and iteratively improving existing mobile codebases.</li>
+                <li>Handling end-to-end mobile application release workflows across Google Play Console and App Store Connect.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-entry">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card tilt-card">
+              <div class="timeline-head">
+                <div>
+                  <span class="mono timeline-date">[Editable Date Range]</span>
+                  <h3>Independent Flutter Product Development</h3>
+                  <p class="timeline-org">Mobile &amp; Real-Time Systems • Egypt</p>
+                </div>
+                <span class="timeline-pill">Product Engineering</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Architected and built <strong>Sehetna</strong> and <strong>Sehetna Provider</strong> — a two-sided real-time home healthcare platform synchronized over Cloud Firestore.</li>
+                <li>Implemented dynamic prescription image upload and live provider quoting workflows for radiology and medical analysis labs.</li>
+                <li>Engineered offline-first local persistence with Sqflite, notification scheduling, and accessible RTL typography scaling.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-entry">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card tilt-card">
+              <div class="timeline-head">
+                <div>
+                  <span class="mono timeline-date">Graduated 2025</span>
+                  <h3>B.Sc. in Computer Science &amp; Artificial Intelligence</h3>
+                  <p class="timeline-org">Helwan University • Egypt</p>
+                </div>
+                <span class="timeline-pill">Education</span>
+              </div>
+              <p class="timeline-note">
+                Focused on mobile software engineering and Flutter development from sophomore year onward alongside core computer science foundations, data structures, databases, and backend APIs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         7. CONTACT SECTION
+    ==================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-left">
+            <span class="section-eyebrow">06 / CONTACT</span>
+            <h2 class="section-title">Have an Idea?<br />Let's Build Something Great.</h2>
+            <p class="contact-desc">
+              Available to discuss Flutter engineering roles, real-time mobile architectures, or turning your next digital product idea into a shipped Android &amp; iOS application.
+            </p>
+            <div class="contact-primary-row">
+              <a href="https://wa.me/201014737125" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic data-cursor="CHAT" data-cat-react="hover-cta" data-cat-whisper="Opening WhatsApp!">
+                <span>Contact Me on WhatsApp</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary" id="copyPhoneBtn" data-magnetic data-phone="+201014737125">
+                Copy Phone (+20 101 473 7125)
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <a href="https://github.com/Youssef-Salem6" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <div class="tile-icon icon-cyan">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                </svg>
+              </div>
+              <div class="tile-body">
+                <span class="mono tile-label">GITHUB</span>
+                <span class="tile-value">github.com/Youssef-Salem6</span>
+              </div>
+              <span class="tile-arrow">↗</span>
+            </a>
+
+            <a href="https://wa.me/201014737125" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <div class="tile-icon icon-emerald">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.992 4.477-9.992 9.993 0 1.762.46 3.482 1.335 4.996L2 22l5.158-1.353a9.954 9.954 0 0 0 4.873 1.268h.004c5.515 0 9.993-4.477 9.993-9.993A9.997 9.997 0 0 0 12.031 2Zm5.822 14.122c-.244.688-1.428 1.318-1.972 1.399-.504.075-1.142.106-1.842-.116-.424-.134-.97-.316-1.669-.618-2.937-1.269-4.854-4.236-5-4.432-.147-.195-1.193-1.589-1.193-3.03 0-1.441.755-2.15 1.023-2.443.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.504.244.585.829 2.026.902 2.172.073.146.122.317.024.512-.097.195-.146.317-.292.488-.147.17-.308.381-.44.512-.146.146-.299.305-.128.598.17.293.758 1.251 1.628 2.027 1.119.998 2.062 1.307 2.355 1.453.293.147.463.122.634-.073.171-.195.731-.854.927-1.147.195-.293.39-.244.658-.146.268.097 1.707.805 2 .951.292.146.487.22.56.342.073.122.073.708-.171 1.396Z"/>
+                </svg>
+              </div>
+              <div class="tile-body">
+                <span class="mono tile-label">WHATSAPP / PHONE</span>
+                <span class="tile-value">+20 101 473 7125</span>
+              </div>
+              <span class="tile-arrow">↗</span>
+            </a>
+
+            <button type="button" class="contact-tile tile-placeholder" data-placeholder-toast="Email placeholder — update with your preferred email in index.html">
+              <div class="tile-icon icon-violet">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div class="tile-body">
+                <span class="mono tile-label">EMAIL • PLACEHOLDER</span>
+                <span class="tile-value">[your.email@domain.com]</span>
+              </div>
+              <span class="tile-arrow">✎</span>
+            </button>
+
+            <button type="button" class="contact-tile tile-placeholder" data-placeholder-toast="LinkedIn placeholder — update with your LinkedIn URL in index.html">
+              <div class="tile-icon icon-violet">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </div>
+              <div class="tile-body">
+                <span class="mono tile-label">LINKEDIN • PLACEHOLDER</span>
+                <span class="tile-value">[linkedin.com/in/your-profile]</span>
+              </div>
+              <span class="tile-arrow">✎</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono">© <span id="currentYear">2026</span> YOUSSEF SALEM // INTERACTIVE FLUTTER AGENTFOLIO</p>
+      <a href="#home" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Expandable Case Study Drawer -->
+  <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="case-backdrop" id="caseBackdrop"></div>
+    <div class="case-sheet">
+      <div class="case-sheet-header">
+        <div>
+          <span class="mono case-eyebrow" id="caseCategory">CASE STUDY</span>
+          <h2 id="caseModalTitle">Project Title</h2>
+        </div>
+        <button type="button" class="modal-close" id="caseClose" aria-label="Close Case Study">✕</button>
+      </div>
+      <div class="case-sheet-body" id="caseBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Application Screenshot Viewer">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <div>
+          <span class="lightbox-project" id="lightboxProject">Project</span>
+          <span class="mono lightbox-counter" id="lightboxCounter">1 / 6</span>
+        </div>
+        <button type="button" class="modal-close" id="lightboxClose" aria-label="Close Lightbox">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow" id="lightboxPrev" aria-label="Previous Screen">&#8249;</button>
+        <div class="lightbox-phone">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <button type="button" class="lightbox-arrow" id="lightboxNext" aria-label="Next Screen">&#8250;</button>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <div class="lightbox-strip" id="lightboxStrip"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/projects.js"></script>
+  <script type="module" src="guardian-cat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

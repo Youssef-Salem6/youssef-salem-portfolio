@@ -1,0 +1,16 @@
+Youssef Salem — Interactive Flutter Architect Portfolio
+=======================================================
+
+How to Preview Locally (Recommended — enables the 3D Guardian Cat):
+Because browsers restrict ES Modules (Three.js 3D Cat) when opening HTML files directly via file://, run a quick local server:
+
+Option 1 (VS Code — Easiest):
+  Open this folder in VS Code -> right-click index.html -> "Open with Live Server".
+
+Option 2 (Mac / Linux Terminal):
+  cd youssef-salem-portfolio
+  python3 -m http.server 8090
+  Then open: http://localhost:8090
+
+Option 3 (Windows / Node.js):
+  npx serve .
