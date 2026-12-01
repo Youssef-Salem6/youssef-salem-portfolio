@@ -335,73 +335,53 @@
   }
 
   // =====================================================================
-  // 3. Custom Animated Desktop Cursor + Soft Glow + Magnetic Buttons
+  // 3. WebGL2 SwarmCursor + Soft Ambient Glow + Magnetic Buttons
   // =====================================================================
   function initCursorAndMagnetics() {
     if (prefersReducedMotion || isTouchDevice) return;
 
-    const glow = document.getElementById('cursorGlow');
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    const label = document.getElementById('cursorLabel');
+    const swarmHost = document.getElementById('swarmCursorOverlay');
+    if (swarmHost && window.SwarmCursor) {
+      window.SwarmCursor.mount(swarmHost, {
+        count: 720,
+        size: 2.6,
+        shape: 'dot',
+        color: '#A7F3D0',
+        accentColor: '#10B981',
+        spread: 86,
+        speed: 1,
+        swirl: 0.6,
+        tail: 0.5,
+        trail: 0.6,
+        wander: 0.5,
+        depth: 0.7,
+        targets: 'a, button, [data-swarm-target]',
+        idle: 'roam',
+        clickEffect: 'burst',
+        hideCursor: false,
+        intro: true,
+        enabled: true,
+        lightMode: false,
+      });
+    }
 
-    let mx = window.innerWidth / 2;
-    let my = window.innerHeight / 2;
-    let rx = mx;
-    let ry = my;
+    const glow = document.getElementById('cursorGlow');
     let visible = false;
 
     window.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
       if (!visible) {
         visible = true;
         if (glow) glow.style.opacity = '1';
-        if (dot) dot.style.opacity = '1';
-        if (ring) ring.style.opacity = '1';
       }
       if (glow) {
-        glow.style.left = `${mx}px`;
-        glow.style.top = `${my}px`;
-      }
-      if (dot) {
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        glow.style.left = `${e.clientX}px`;
+        glow.style.top = `${e.clientY}px`;
       }
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
       visible = false;
       if (glow) glow.style.opacity = '0';
-      if (dot) dot.style.opacity = '0';
-      if (ring) ring.style.opacity = '0';
-    });
-
-    function animateRing() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      if (ring) ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
-    // Hover states for custom cursor
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest('a, button, [data-cursor], .phone-frame, .tech-orb');
-      if (!ring) return;
-      if (target) {
-        ring.classList.add('active');
-        const customText = target.dataset.cursor || (target.classList.contains('phone-frame') ? 'ZOOM' : '');
-        if (customText && label) {
-          label.textContent = customText;
-          ring.classList.add('has-label');
-        } else if (label) {
-          label.textContent = '';
-          ring.classList.remove('has-label');
-        }
-      } else {
-        ring.classList.remove('active', 'has-label');
-        if (label) label.textContent = '';
-      }
     });
 
     // Magnetic buttons

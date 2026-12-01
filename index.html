@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="components/TechText.css" />
   <link rel="stylesheet" href="components/DitherVeil.css" />
+  <link rel="stylesheet" href="components/SwarmCursor.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -43,11 +44,8 @@
   <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
   <div class="ambient-orb orb-violet" aria-hidden="true"></div>
 
-  <!-- Custom Animated Desktop Cursor -->
-  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true">
-    <span class="cursor-label mono" id="cursorLabel"></span>
-  </div>
+  <!-- WebGL2 Fluid Swarm Cursor Overlay (React Bits Port) -->
+  <div class="swarm-cursor-overlay" id="swarmCursorOverlay" aria-hidden="true"></div>
 
   <!-- Persistent 3D Guardian Black Cat Companion (Hidden in Hero, emerges on scroll) -->
   <div class="guardian-companion is-hidden-in-hero" id="guardianCompanion" aria-label="Interactive 3D Guardian Cat Companion">
@@ -736,6 +734,7 @@
   <script src="data/projects.js"></script>
   <script src="components/TechText.js"></script>
   <script src="components/DitherVeil.js"></script>
+  <script src="components/SwarmCursor.js"></script>
   <script type="module" src="guardian-cat.js"></script>
   <script src="script.js"></script>
 </body>
